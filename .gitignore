@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# VS Code
+.vscode/
+
+# Virtual environments
+venv/
+.env
+
+# QSE outputs
+qs_explorer_result/
+api_scan/
+crypto_scan/
+results/
+*.zip
+
+# Jenkins
+workspace/
+
+# Logs
+*.log

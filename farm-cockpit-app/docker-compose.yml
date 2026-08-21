@@ -1,0 +1,58 @@
+version: "3.9"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Cristensen Farms – Farm Cockpit IoT Pipeline
+# docker-compose up        → runs one pipeline cycle
+# docker-compose up --env-file .env.prod  → production overrides
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+
+  farm-cockpit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cf-farm-cockpit:1.0.0
+    container_name: cf-farm-cockpit
+    restart: "no"
+    environment:
+      CF_ENV: production
+      ERP_HOST: ${ERP_HOST:-erp-oracle.cf-internal.farm}
+      ERP_PORT: ${ERP_PORT:-1521}
+      ERP_USER: ${ERP_USER:-erp_service}
+      # ERP_PASSWORD must be supplied via .env or secret — not hardcoded here
+      ERP_PASSWORD: ${ERP_PASSWORD}
+      WEATHER_API_TOKEN: ${WEATHER_API_TOKEN}
+      WATSONX_PROJECT_ID: ${WATSONX_PROJECT_ID:-cf-farm-cockpit-ai-prod}
+      WATSONX_INGEST_URL: ${WATSONX_INGEST_URL:-https://wxdata.cf-demo.ibm.com/v1/ingest}
+      MQTT_BROKER: ${MQTT_BROKER:-mqtts://iot-gw.cf-farm.io:8883}
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      - ./certs:/etc/cf/certs:ro
+    networks:
+      - cf-internal
+    command: ["python", "app.py"]
+
+  # ── Optional: vendor bank-update trigger (Scene 2 Track B / GDP demo) ───────
+  farm-cockpit-vendor-update:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cf-farm-cockpit:1.0.0
+    container_name: cf-farm-cockpit-vendor-update
+    restart: "no"
+    profiles:
+      - gdp-demo
+    environment:
+      CF_ENV: demo
+      ERP_PASSWORD: ${ERP_PASSWORD}
+      WEATHER_API_TOKEN: ${WEATHER_API_TOKEN}
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+    networks:
+      - cf-internal
+    command: ["python", "app.py", "--vendor-update"]
+
+networks:
+  cf-internal:
+    driver: bridge

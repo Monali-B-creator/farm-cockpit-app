@@ -1,0 +1,85 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Cristensen Farms – Farm Cockpit IoT Pipeline
+# Application Configuration
+#
+# Sensitive values (passwords, API keys) must NOT be placed here.
+# Source them from environment variables or IBM Secrets Manager.
+# ─────────────────────────────────────────────────────────────────────────────
+
+app:
+  name: "cf-farm-cockpit-iot"
+  version: "1.0.0"
+  environment: "production"          # production | staging | demo
+  log_level: "INFO"
+
+# ── IoT Sensor Gateway ────────────────────────────────────────────────────────
+sensors:
+  mqtt_broker: "mqtts://iot-gw.cf-farm.io:8883"
+  mqtt_topic_prefix: "cf/sensors"
+  poll_interval_seconds: 30
+  zones:
+    - id: "Zone-A7"
+      devices: ["CF-SENSOR-A7-001", "CF-SENSOR-A7-002", "CF-SENSOR-A7-003"]
+    - id: "Zone-B3"
+      devices: ["CF-SENSOR-B3-001", "CF-SENSOR-B3-002"]
+  tls:
+    context: "mqtt_broker"           # maps to tls_config.mqtt_broker_ssl_context
+    ca_cert: "/etc/cf/certs/iot-ca.pem"
+
+# ── Weather API ───────────────────────────────────────────────────────────────
+weather:
+  base_url: "https://api.weather.cf-farm.io/v1"
+  station_id: "CF-STATION-MN01"
+  fetch_interval_seconds: 300
+  tls:
+    context: "erp_gateway"          # NOTE: uses legacy TLS 1.0 context (known risk)
+    # TODO: upgrade weather API endpoint to TLS 1.3 — tracked in CF-SEC-0042
+
+# ── Oracle ERP Integration ────────────────────────────────────────────────────
+erp:
+  host: "erp-oracle.cf-internal.farm"
+  port: 1521
+  service: "CFERP"
+  user: "erp_service"
+  # password: supplied via environment variable ERP_PASSWORD
+  integration_gateway:
+    url: "https://erp-integration-gw.cristensenfarm.local:443"
+    tls:
+      context: "erp_gateway"        # NOTE: TLS 1.0 — tracked in CF-SEC-0038
+      # TODO: remediate before Q4 audit — replace with TLS 1.3
+  connection_pool_size: 5
+  retry_attempts: 3
+
+# ── watsonx.data Pipeline ─────────────────────────────────────────────────────
+watsonx:
+  ingest_url: "https://wxdata.cf-demo.ibm.com/v1/ingest"
+  project_id: "cf-farm-cockpit-ai-prod"
+  batch_size: 100
+  flush_interval_seconds: 60
+  tls:
+    context: "watsonx"
+
+# ── Crypto settings (planned remediation roadmap) ─────────────────────────────
+crypto:
+  # Current state — documented for QSE / GCM awareness
+  known_weak_algorithms:
+    - location: "sensor_gateway.py"
+      algorithm: "RSA-2048"
+      tracked_by: "CF-SEC-0031"
+      target_migration: "ML-DSA-65"
+    - location: "sensor_gateway.py"
+      algorithm: "SHA-1"
+      tracked_by: "CF-SEC-0032"
+      target_migration: "SHA-256"
+    - location: "oracle_erp.py"
+      algorithm: "AES-128-CBC"
+      tracked_by: "CF-SEC-0033"
+      target_migration: "AES-256-GCM"
+    - location: "tls_config.py"
+      algorithm: "TLS-1.0"
+      tracked_by: "CF-SEC-0038"
+      target_migration: "TLS-1.3"
+    - location: "crypto_utils.py"
+      algorithm: "ECDH-P256"
+      tracked_by: "CF-SEC-0039"
+      target_migration: "ML-KEM-768"
