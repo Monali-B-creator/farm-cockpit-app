@@ -1,0 +1,795 @@
+{
+  "bomFormat" : "CycloneDX",
+  "specVersion" : "1.6",
+  "serialNumber" : "urn:uuid:55c7cb3686594b05a1a28808412ecfe0",
+  "version" : 1,
+  "metadata" : {
+    "timestamp" : "2026-08-24T05:38:11Z",
+    "tools" : {
+      "services" : [
+        {
+          "provider" : {
+            "name" : "IBM Corporation."
+          },
+          "name" : "IBM Quantum Safe Explorer",
+          "version" : "2.3.2.1"
+        }
+      ]
+    },
+    "component" : {
+      "type" : "application",
+      "name" : "",
+      "version" : ""
+    },
+    "properties" : [
+      {
+        "name" : "language",
+        "value" : "py"
+      },
+      {
+        "name" : "gitUrl",
+        "value" : "https://github.com/Monali-B-creator/farm-cockpit-app.git"
+      }
+    ]
+  },
+  "components" : [
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "5cb3993e-6b3d-4dad-b6ab-cbc98f721b43",
+      "name" : "HMAC-MD5",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "/farm-cockpit-app/oracle_erp.py",
+            "line" : 93,
+            "offset" : 21,
+            "additionalContext" : "new;lineHash=f732584edd7bae002418f7368703c80b49175694f38369ccaec9c333d6a57721;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "mac",
+          "cryptoFunctions" : [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "32767dc5-8dce-4088-91dc-b1dfa536cd17",
+      "name" : "ECDH",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "/farm-cockpit-app/watsonx_pipeline.py",
+            "line" : 79,
+            "offset" : 49,
+            "additionalContext" : "ECDH;lineHash=a16e11f23cce7324b1e065b221d4844054e5115bbfdaab14b52d1f4c34f3a364;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "key-agree"
+        },
+        "oid" : "1.3.132.1.12"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "8b8771cb-1101-45dd-9d1d-adf9a1dcda4c",
+      "name" : "SHA-1",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "/farm-cockpit-app/sensor_gateway.py",
+            "line" : 76,
+            "offset" : 24,
+            "additionalContext" : "sha1;lineHash=5140dde1e8a09ab571838ef33005d12265e9bb83ca20b45c776e85cc689db711;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "hash",
+          "parameterSetIdentifier" : "160",
+          "cryptoFunctions" : [
+            "digest"
+          ]
+        },
+        "oid" : "1.3.14.3.2.18"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "8b7f241e-f7b4-47c2-81d3-ddef0c707283",
+      "name" : "key@8b7f241e-f7b4-47c2-81d3-ddef0c707283",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "/farm-cockpit-app/oracle_erp.py",
+            "line" : 93,
+            "offset" : 21,
+            "additionalContext" : "new;lineHash=f732584edd7bae002418f7368703c80b49175694f38369ccaec9c333d6a57721;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "9727d6be-42df-4bbb-9359-f1fe906eeb49",
+      "name" : "salt@9727d6be-42df-4bbb-9359-f1fe906eeb49",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "/farm-cockpit-app/watsonx_pipeline.py",
+            "line" : 80,
+            "offset" : 15,
+            "additionalContext" : "PBKDF2HMAC;lineHash=525fd6bfa748a98f7f2db6fc963fde61bd701d50ddeb62d72dd80fece49535ca;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "salt"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "ee607f6f-1513-4fb2-ba85-4d51318dc75b",
+      "name" : "salt@ee607f6f-1513-4fb2-ba85-4d51318dc75b",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "/farm-cockpit-app/crypto_utils.py",
+            "line" : 57,
+            "offset" : 11,
+            "additionalContext" : "PBKDF2HMAC;lineHash=74557302905bee15c17648f330d1d78d45541af947b415927eb03999ea3ed8a5;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "salt"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "f4d6e70a-f49a-4392-8aa3-39c2c47193d4",
+      "name" : "RSA",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "/farm-cockpit-app/crypto_utils.py",
+            "line" : 30,
+            "offset" : 24,
+            "additionalContext" : "generate_private_key;lineHash=683349b1d8c363012383a45356602b1c4d24ee3e4e5b8110ba29c6920fd6bf43;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "signature",
+          "parameterSetIdentifier" : "256",
+          "padding" : "pkcs1v15",
+          "cryptoFunctions" : [
+            "sign"
+          ]
+        },
+        "oid" : "2.16.840.1.101.3.4.2.1"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "e4a3997b-8f80-41a6-a18f-a82579ca23b3",
+      "name" : "MD5",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "/farm-cockpit-app/weather_client.py",
+            "line" : 95,
+            "offset" : 24,
+            "additionalContext" : "md5;lineHash=d7b07e117d79c0755503134242ba01068c77837bc530a156a9c80d9c210df6e8;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "hash",
+          "parameterSetIdentifier" : "128",
+          "cryptoFunctions" : [
+            "digest"
+          ]
+        },
+        "oid" : "1.2.840.113549.2.5"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "601a9735-8679-4e35-828b-d8d79197a4ec",
+      "name" : "ECDH-secg/secp256r1",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "/farm-cockpit-app/crypto_utils.py",
+            "line" : 56,
+            "offset" : 44,
+            "additionalContext" : "ECDH;lineHash=13490dd027a04b39716f02092f50f2ab9dee7b6d277e407fe8dc75e4f79389c0;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "key-agree",
+          "parameterSetIdentifier" : "256",
+          "curve" : "secg/secp256r1"
+        },
+        "oid" : "1.2.840.10045.3.1.7"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "bf8a77a7-74d2-4910-9f99-9bac2b2e6eaf",
+      "name" : "3DES-CBC",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "/farm-cockpit-app/sensor_gateway.py",
+            "line" : 97,
+            "offset" : 24,
+            "additionalContext" : "TripleDES;lineHash=fa8352dbe2cf11411846dbeddd6d8b28b07c1aa746af4a0cdf6b025169b3b9e9;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "block-cipher",
+          "mode" : "cbc",
+          "cryptoFunctions" : [
+            "encrypt"
+          ]
+        },
+        "oid" : "1.3.36.3.1.3"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "1e1f161d-fab6-4566-9816-7a560f68b160",
+      "name" : "secret-key@1e1f161d-fab6-4566-9816-7a560f68b160",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "/farm-cockpit-app/oracle_erp.py",
+            "line" : 79,
+            "offset" : 24,
+            "additionalContext" : "AES;lineHash=56b826567685e06ebd48664b17c7cb7e1f9315d65e1f2b301c0cbc0e59c8a0e4;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "96c70892-6a4c-45ec-b9a5-7168a292f317",
+      "name" : "secret-key@96c70892-6a4c-45ec-b9a5-7168a292f317",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "/farm-cockpit-app/sensor_gateway.py",
+            "line" : 97,
+            "offset" : 24,
+            "additionalContext" : "TripleDES;lineHash=fa8352dbe2cf11411846dbeddd6d8b28b07c1aa746af4a0cdf6b025169b3b9e9;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "ca42d4bd-2e94-45dd-b188-6f837a1ff3f5",
+      "name" : "initialization-vector@ca42d4bd-2e94-45dd-b188-6f837a1ff3f5",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "/farm-cockpit-app/oracle_erp.py",
+            "line" : 80,
+            "offset" : 19,
+            "additionalContext" : "CBC;lineHash=3b5cdf19cbfb4a76eceed7740bc21bb068e58876976b4f795e6b4ce81cc9cfd1;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "initialization-vector"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "366226e2-eec8-4aa8-8e8b-bdde3e33f596",
+      "name" : "initialization-vector@366226e2-eec8-4aa8-8e8b-bdde3e33f596",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "/farm-cockpit-app/sensor_gateway.py",
+            "line" : 98,
+            "offset" : 19,
+            "additionalContext" : "CBC;lineHash=b786b7bcf899cbd1997557bd24905a5943723f806fa901c0505850bd708fe5c4;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "initialization-vector"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "bf3b6b9e-8e0a-47d1-a839-17703559d01e",
+      "name" : "RSA-PKCS1-1.5",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "/farm-cockpit-app/sensor_gateway.py",
+            "line" : 86,
+            "offset" : 21,
+            "additionalContext" : "PKCS1v15;lineHash=114e9d23efdc8e611efc9a37fe5bd76b698ada2eecb5ca0082f0c7d4f2f4f80d;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "signature",
+          "parameterSetIdentifier" : "160",
+          "padding" : "pkcs1v15",
+          "cryptoFunctions" : [
+            "sign"
+          ]
+        },
+        "oid" : "1.3.14.3.2.18"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "4d51d4dc-be2f-47e4-85cd-a087e79a06e6",
+      "name" : "keygen-256",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "/farm-cockpit-app/crypto_utils.py",
+            "line" : 39,
+            "offset" : 24,
+            "additionalContext" : "generate_private_key;lineHash=75350c5515013188bba9054267a77fd314c5b8802d1329144c1d3f102f057ebf;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "pke",
+          "parameterSetIdentifier" : "256",
+          "curve" : "secg/secp256r1",
+          "cryptoFunctions" : [
+            "keygen"
+          ]
+        },
+        "oid" : "1.2.840.10045.3.1.7"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "64dc0499-6b27-4c80-b704-aef0b377dc82",
+      "name" : "keygen-256",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "/farm-cockpit-app/watsonx_pipeline.py",
+            "line" : 30,
+            "offset" : 25,
+            "additionalContext" : "generate_private_key;lineHash=c34fca07df70a6f4f522be4725979e56e5b33661152c648f45fc745a803e4107;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "pke",
+          "parameterSetIdentifier" : "256",
+          "curve" : "secg/secp256r1",
+          "cryptoFunctions" : [
+            "keygen"
+          ]
+        },
+        "oid" : "1.2.840.10045.3.1.7"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "a49e7772-2f2a-4cca-adb6-b6e58a478041",
+      "name" : "AES-CBC",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "/farm-cockpit-app/oracle_erp.py",
+            "line" : 79,
+            "offset" : 24,
+            "additionalContext" : "AES;lineHash=56b826567685e06ebd48664b17c7cb7e1f9315d65e1f2b301c0cbc0e59c8a0e4;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "block-cipher",
+          "mode" : "cbc",
+          "cryptoFunctions" : [
+            "encrypt"
+          ]
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "cd2c5f53-1b05-47d0-a050-0e7e3ef4aeae",
+      "name" : "other@cd2c5f53-1b05-47d0-a050-0e7e3ef4aeae",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "/farm-cockpit-app/watsonx_pipeline.py",
+            "line" : 80,
+            "offset" : 15,
+            "additionalContext" : "PBKDF2HMAC;lineHash=525fd6bfa748a98f7f2db6fc963fde61bd701d50ddeb62d72dd80fece49535ca;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "other"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "d8588202-d7c7-485a-b158-185f42c4b00e",
+      "name" : "other@d8588202-d7c7-485a-b158-185f42c4b00e",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "/farm-cockpit-app/crypto_utils.py",
+            "line" : 57,
+            "offset" : 11,
+            "additionalContext" : "PBKDF2HMAC;lineHash=74557302905bee15c17648f330d1d78d45541af947b415927eb03999ea3ed8a5;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "other"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "7ac546b2-aa17-426e-a0e2-e5f97f3461fb",
+      "name" : "PBKDF2-HMAC-SHA-256-1000-32",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "/farm-cockpit-app/watsonx_pipeline.py",
+            "line" : 80,
+            "offset" : 15,
+            "additionalContext" : "PBKDF2HMAC;lineHash=525fd6bfa748a98f7f2db6fc963fde61bd701d50ddeb62d72dd80fece49535ca;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "kdf",
+          "parameterSetIdentifier" : "256",
+          "cryptoFunctions" : [
+            "keyderive"
+          ]
+        },
+        "oid" : "2.16.840.1.101.3.4.2.1"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "a25e634f-3c27-472a-a4ab-ad525ed55215",
+      "name" : "PBKDF2-HMAC-SHA-256-1000-32",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "/farm-cockpit-app/crypto_utils.py",
+            "line" : 57,
+            "offset" : 11,
+            "additionalContext" : "PBKDF2HMAC;lineHash=74557302905bee15c17648f330d1d78d45541af947b415927eb03999ea3ed8a5;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "kdf",
+          "parameterSetIdentifier" : "256",
+          "cryptoFunctions" : [
+            "keyderive"
+          ]
+        },
+        "oid" : "2.16.840.1.101.3.4.2.1"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "b365bb96-1183-4b19-a0a7-0333900c0983",
+      "name" : "keygen-RSA-2048",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "/farm-cockpit-app/sensor_gateway.py",
+            "line" : 27,
+            "offset" : 27,
+            "additionalContext" : "generate_private_key;lineHash=3779455c9a850fc03f079a20914fe5eab7341c4cbdf2edb2166eaa8ac4b2c572;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "pke",
+          "parameterSetIdentifier" : "2048",
+          "cryptoFunctions" : [
+            "keygen"
+          ]
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "da6fd902-904f-4e19-a142-6c2c04a4c843",
+      "name" : "keygen-RSA-2048",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "/farm-cockpit-app/crypto_utils.py",
+            "line" : 30,
+            "offset" : 24,
+            "additionalContext" : "generate_private_key;lineHash=683349b1d8c363012383a45356602b1c4d24ee3e4e5b8110ba29c6920fd6bf43;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "pke",
+          "parameterSetIdentifier" : "2048",
+          "cryptoFunctions" : [
+            "keygen"
+          ]
+        }
+      }
+    }
+  ],
+  "dependencies" : [
+    {
+      "ref" : "7ac546b2-aa17-426e-a0e2-e5f97f3461fb",
+      "dependsOn" : [
+        "9727d6be-42df-4bbb-9359-f1fe906eeb49",
+        "cd2c5f53-1b05-47d0-a050-0e7e3ef4aeae"
+      ]
+    },
+    {
+      "ref" : "5cb3993e-6b3d-4dad-b6ab-cbc98f721b43",
+      "dependsOn" : [
+        "8b7f241e-f7b4-47c2-81d3-ddef0c707283"
+      ]
+    },
+    {
+      "ref" : "bf8a77a7-74d2-4910-9f99-9bac2b2e6eaf",
+      "dependsOn" : [
+        "96c70892-6a4c-45ec-b9a5-7168a292f317",
+        "366226e2-eec8-4aa8-8e8b-bdde3e33f596",
+        "9ac8377f-29d3-4e8e-a6cc-7535e0886f7a",
+        "a2a5ed39-cc50-4028-a8df-6bfba913566f",
+        "70053b67-3307-4236-b42f-a9c4fdec4c2e"
+      ]
+    },
+    {
+      "ref" : "a49e7772-2f2a-4cca-adb6-b6e58a478041",
+      "dependsOn" : [
+        "1e1f161d-fab6-4566-9816-7a560f68b160",
+        "ca42d4bd-2e94-45dd-b188-6f837a1ff3f5",
+        "d8a14d38-2024-427d-9974-50cd581726fc",
+        "3f2f78b9-e108-4365-9435-cc4002e246d2",
+        "64ca3f47-fc99-4ffe-a5bb-f653edbc4ec1"
+      ]
+    },
+    {
+      "ref" : "a25e634f-3c27-472a-a4ab-ad525ed55215",
+      "dependsOn" : [
+        "ee607f6f-1513-4fb2-ba85-4d51318dc75b",
+        "d8588202-d7c7-485a-b158-185f42c4b00e"
+      ]
+    }
+  ],
+  "vulnerabilities" : [
+    {
+      "id" : "CWE-327",
+      "source" : {
+        "name" : "CWE",
+        "url" : "https://cwe.mitre.org/data/definitions/327.html"
+      },
+      "ratings" : [
+        {
+          "severity" : "high"
+        }
+      ],
+      "cwes" : [
+        327
+      ],
+      "affects" : [
+        {
+          "ref" : "601a9735-8679-4e35-828b-d8d79197a4ec"
+        },
+        {
+          "ref" : "bf3b6b9e-8e0a-47d1-a839-17703559d01e"
+        },
+        {
+          "ref" : "da6fd902-904f-4e19-a142-6c2c04a4c843"
+        },
+        {
+          "ref" : "b365bb96-1183-4b19-a0a7-0333900c0983"
+        },
+        {
+          "ref" : "32767dc5-8dce-4088-91dc-b1dfa536cd17"
+        },
+        {
+          "ref" : "8b8771cb-1101-45dd-9d1d-adf9a1dcda4c"
+        },
+        {
+          "ref" : "e4a3997b-8f80-41a6-a18f-a82579ca23b3"
+        },
+        {
+          "ref" : "bf8a77a7-74d2-4910-9f99-9bac2b2e6eaf"
+        },
+        {
+          "ref" : "f4d6e70a-f49a-4392-8aa3-39c2c47193d4"
+        }
+      ]
+    },
+    {
+      "id" : "CWE-328",
+      "source" : {
+        "name" : "CWE",
+        "url" : "https://cwe.mitre.org/data/definitions/328.html"
+      },
+      "ratings" : [
+        {
+          "severity" : "high"
+        }
+      ],
+      "cwes" : [
+        328
+      ],
+      "affects" : [
+        {
+          "ref" : "bf3b6b9e-8e0a-47d1-a839-17703559d01e"
+        },
+        {
+          "ref" : "5cb3993e-6b3d-4dad-b6ab-cbc98f721b43"
+        },
+        {
+          "ref" : "8b8771cb-1101-45dd-9d1d-adf9a1dcda4c"
+        },
+        {
+          "ref" : "e4a3997b-8f80-41a6-a18f-a82579ca23b3"
+        }
+      ]
+    },
+    {
+      "id" : "CWE-338",
+      "source" : {
+        "name" : "CWE",
+        "url" : "https://cwe.mitre.org/data/definitions/338.html"
+      },
+      "ratings" : [
+        {
+          "severity" : "high"
+        }
+      ],
+      "cwes" : [
+        338
+      ],
+      "affects" : [
+        {
+          "ref" : "bf8a77a7-74d2-4910-9f99-9bac2b2e6eaf"
+        },
+        {
+          "ref" : "bf8a77a7-74d2-4910-9f99-9bac2b2e6eaf"
+        }
+      ]
+    },
+    {
+      "id" : "CWE-759",
+      "source" : {
+        "name" : "CWE",
+        "url" : "https://cwe.mitre.org/data/definitions/759.html"
+      },
+      "ratings" : [
+        {
+          "severity" : "low"
+        }
+      ],
+      "cwes" : [
+        759
+      ],
+      "affects" : [
+        {
+          "ref" : "8b8771cb-1101-45dd-9d1d-adf9a1dcda4c"
+        },
+        {
+          "ref" : "e4a3997b-8f80-41a6-a18f-a82579ca23b3"
+        }
+      ]
+    },
+    {
+      "id" : "CWE-916",
+      "source" : {
+        "name" : "CWE",
+        "url" : "https://cwe.mitre.org/data/definitions/916.html"
+      },
+      "ratings" : [
+        {
+          "severity" : "high"
+        }
+      ],
+      "cwes" : [
+        916
+      ],
+      "affects" : [
+        {
+          "ref" : "a25e634f-3c27-472a-a4ab-ad525ed55215"
+        },
+        {
+          "ref" : "7ac546b2-aa17-426e-a0e2-e5f97f3461fb"
+        }
+      ]
+    }
+  ]
+}

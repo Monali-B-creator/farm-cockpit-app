@@ -1,0 +1,2019 @@
+{
+    "applicationId": " ",
+    "applicationVersion": " ",
+    "children": [
+        {
+            "children": [
+                {
+                    "crypto_info": [
+                        {
+                            "call_line": 78,
+                            "complianceLevels": [
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm or primitive could not be discovered, which does not allow further categorization.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": true
+                                },
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm could not be discovered, which does not allow further categorization.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": true
+                                }
+                            ],
+                            "crypto_properties": {
+                                "assetType": "algorithm",
+                                "library": "cryptography",
+                                "name": "cryptography.hazmat.primitives.ciphers.Cipher"
+                            },
+                            "crypto_vulnerabilities": [],
+                            "end": 25,
+                            "endScoped": 25,
+                            "file_path": "farm-cockpit-app/oracle_erp.py",
+                            "id": 0,
+                            "lineHash": "b5f5175c4716c5f8d09d6eeee9c5ca351f2d1840859b4f33415ac1d2d3c4de4e",
+                            "start": 19,
+                            "startScoped": 19,
+                            "title": "cryptography.hazmat.primitives.ciphers.Cipher",
+                            "tooltip": [
+                                "cryptography.hazmat.primitives.ciphers.Cipher"
+                            ]
+                        },
+                        {
+                            "call_line": 79,
+                            "complianceLevels": [
+                                {
+                                    "label": "FIPS140-3-L1 capable",
+                                    "message": "Use of block cipher algorithm AES is FIPS compliant, provided approved modes [CBC, CCM, CFB, CMAC, CTR, ECB, GCM, GMAC, OFB, XTS] and and key sizes [128, 192, 256] are used.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": true
+                                },
+                                {
+                                    "description": "Not Applicable: we only categorize asymmetric algorithms",
+                                    "label": "Not Applicable",
+                                    "message": "The asset has a symmetric primitive, so the Quantum Safe categorization is not applicable.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": false
+                                }
+                            ],
+                            "crypto_properties": {
+                                "algorithmFamily": "AES",
+                                "assetType": "algorithm",
+                                "blockSize": "128",
+                                "library": "cryptography",
+                                "name": "cryptography.hazmat.primitives.ciphers.algorithms.AES",
+                                "primitive": "block-cipher",
+                                "variant": "AES"
+                            },
+                            "crypto_vulnerabilities": [
+                                {
+                                    "classification": "cwe327",
+                                    "debugMessage": "Use a secure cipher mode. For AES, the weakest modes are CBC (Cipher Block Chaining) and ECB (Electronic Codebook), as they are either vulnerable to padding oracles or do not provide authentication mechanisms.",
+                                    "references": [
+                                        {
+                                            "context": {
+                                                "location": {
+                                                    "endColumn": 27,
+                                                    "fileName": "farm-cockpit-app/oracle_erp.py",
+                                                    "line": 79,
+                                                    "startColumn": 24
+                                                }
+                                            },
+                                            "type": "variant",
+                                            "value": "AES"
+                                        }
+                                    ],
+                                    "type": "Suggestive",
+                                    "vulnerabilityDocumentationReference": "https://cwe.mitre.org/data/definitions/327.html",
+                                    "vulnerabilityId": "3",
+                                    "vulnerabilityScore": "high"
+                                }
+                            ],
+                            "end": 27,
+                            "endScoped": 27,
+                            "file_path": "farm-cockpit-app/oracle_erp.py",
+                            "id": 1,
+                            "lineHash": "aef071727014290bc710df0a457558876223839ad65da9838be64beff9f84e1e",
+                            "start": 24,
+                            "startScoped": 24,
+                            "title": "cryptography.hazmat.primitives.ciphers.algorithms.AES",
+                            "tooltip": [
+                                "cryptography.hazmat.primitives.ciphers.algorithms.AES"
+                            ]
+                        },
+                        {
+                            "call_line": 80,
+                            "complianceLevels": [
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm or primitive could not be discovered, which does not allow further categorization.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": true
+                                },
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm could not be discovered, which does not allow further categorization.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": true
+                                }
+                            ],
+                            "crypto_properties": {
+                                "assetType": "algorithm",
+                                "library": "cryptography",
+                                "mode": "cbc",
+                                "name": "cryptography.hazmat.primitives.ciphers.modes.CBC",
+                                "primitive": "block-cipher"
+                            },
+                            "crypto_vulnerabilities": [
+                                {
+                                    "classification": "cwe1204",
+                                    "debugMessage": "Use a dynamically-generated, random initialization vector (IV).",
+                                    "references": [
+                                        {
+                                            "context": {
+                                                "location": {
+                                                    "endColumn": 22,
+                                                    "fileName": "farm-cockpit-app/oracle_erp.py",
+                                                    "line": 80,
+                                                    "startColumn": 19
+                                                }
+                                            },
+                                            "type": "primitive",
+                                            "value": "block-cipher"
+                                        },
+                                        {
+                                            "context": {
+                                                "location": {
+                                                    "endColumn": 22,
+                                                    "fileName": "farm-cockpit-app/oracle_erp.py",
+                                                    "line": 80,
+                                                    "startColumn": 19
+                                                }
+                                            },
+                                            "type": "mode",
+                                            "value": "cbc"
+                                        }
+                                    ],
+                                    "type": "Suggestive",
+                                    "vulnerabilityDocumentationReference": "https://cwe.mitre.org/data/definitions/1204.html",
+                                    "vulnerabilityId": "20",
+                                    "vulnerabilityScore": "high"
+                                }
+                            ],
+                            "end": 22,
+                            "endScoped": 22,
+                            "file_path": "farm-cockpit-app/oracle_erp.py",
+                            "id": 2,
+                            "lineHash": "d2caac088d8cea97461e611a1c9e4dad551a80e7eed6f17974597f14b346ae79",
+                            "start": 19,
+                            "startScoped": 19,
+                            "title": "cryptography.hazmat.primitives.ciphers.modes.CBC",
+                            "tooltip": [
+                                "cryptography.hazmat.primitives.ciphers.modes.CBC"
+                            ]
+                        },
+                        {
+                            "call_line": 83,
+                            "complianceLevels": [
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm or primitive could not be discovered, which does not allow further categorization.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": true
+                                },
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm could not be discovered, which does not allow further categorization.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": true
+                                }
+                            ],
+                            "crypto_properties": {
+                                "assetType": "algorithm",
+                                "cryptoFunction": "encrypt",
+                                "library": "cryptography",
+                                "name": "cryptography.hazmat.primitives.ciphers.Cipher.encryptor"
+                            },
+                            "crypto_vulnerabilities": [],
+                            "end": 31,
+                            "endScoped": 31,
+                            "file_path": "farm-cockpit-app/oracle_erp.py",
+                            "id": 3,
+                            "lineHash": "8b9bcf6e5be60e7f78a33ae4ca74de60f01be5ac97f766dacc16e8d5b6aaeaf0",
+                            "start": 22,
+                            "startScoped": 22,
+                            "title": "cryptography.hazmat.primitives.ciphers.Cipher.encryptor",
+                            "tooltip": [
+                                "cryptography.hazmat.primitives.ciphers.Cipher.encryptor"
+                            ]
+                        },
+                        {
+                            "call_line": 84,
+                            "complianceLevels": [
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm or primitive could not be discovered, which does not allow further categorization.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": true
+                                },
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm could not be discovered, which does not allow further categorization.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": true
+                                }
+                            ],
+                            "crypto_properties": {
+                                "assetType": "algorithm",
+                                "library": "cryptography",
+                                "name": "cryptography.hazmat.primitives.ciphers.CipherContext.update"
+                            },
+                            "crypto_vulnerabilities": [],
+                            "end": 26,
+                            "endScoped": 26,
+                            "file_path": "farm-cockpit-app/oracle_erp.py",
+                            "id": 4,
+                            "lineHash": "9c38043240dc18bec885f59036cacb97ee36c0caaabbe7fbb37e37b0ca7f295a",
+                            "start": 20,
+                            "startScoped": 20,
+                            "title": "cryptography.hazmat.primitives.ciphers.CipherContext.update",
+                            "tooltip": [
+                                "cryptography.hazmat.primitives.ciphers.CipherContext.update"
+                            ]
+                        },
+                        {
+                            "call_line": 84,
+                            "complianceLevels": [
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm or primitive could not be discovered, which does not allow further categorization.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": true
+                                },
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm could not be discovered, which does not allow further categorization.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": true
+                                }
+                            ],
+                            "crypto_properties": {
+                                "assetType": "algorithm",
+                                "library": "cryptography",
+                                "name": "cryptography.hazmat.primitives.ciphers.CipherContext.finalize"
+                            },
+                            "crypto_vulnerabilities": [],
+                            "end": 47,
+                            "endScoped": 47,
+                            "file_path": "farm-cockpit-app/oracle_erp.py",
+                            "id": 5,
+                            "lineHash": "9c38043240dc18bec885f59036cacb97ee36c0caaabbe7fbb37e37b0ca7f295a",
+                            "start": 39,
+                            "startScoped": 39,
+                            "title": "cryptography.hazmat.primitives.ciphers.CipherContext.finalize",
+                            "tooltip": [
+                                "cryptography.hazmat.primitives.ciphers.CipherContext.finalize"
+                            ]
+                        },
+                        {
+                            "call_line": 93,
+                            "complianceLevels": [
+                                {
+                                    "label": "FIPS140-3-L1 non-compliant",
+                                    "message": "Python cryptographic modules cryptography, cryptojwt and hashlib are only certified for FIPS 140-3.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": true
+                                },
+                                {
+                                    "description": "Not Applicable: we only categorize asymmetric algorithms",
+                                    "label": "Not Applicable",
+                                    "message": "The asset has a symmetric primitive, so the Quantum Safe categorization is not applicable.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": false
+                                }
+                            ],
+                            "crypto_properties": {
+                                "algorithmFamily": "HMAC",
+                                "assetType": "algorithm",
+                                "library": "hmac",
+                                "name": "hmac.new",
+                                "primitive": "mac",
+                                "variant": "HMAC"
+                            },
+                            "crypto_vulnerabilities": [],
+                            "end": 24,
+                            "endScoped": 24,
+                            "file_path": "farm-cockpit-app/oracle_erp.py",
+                            "id": 6,
+                            "lineHash": "28867ba02721190c5cb2ec2578927dcecd33fd14030a9fdd3e43b5faf2173a94",
+                            "start": 21,
+                            "startScoped": 21,
+                            "title": "hmac.new",
+                            "tooltip": [
+                                "hmac.new"
+                            ]
+                        },
+                        {
+                            "call_line": 95,
+                            "complianceLevels": [
+                                {
+                                    "label": "FIPS140-3-L1 non-compliant",
+                                    "message": "Python cryptographic modules cryptography, cryptojwt and hashlib are only certified for FIPS 140-3.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": true
+                                },
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm could not be discovered, which does not allow further categorization.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": true
+                                }
+                            ],
+                            "crypto_properties": {
+                                "algorithmFamily": "HMAC",
+                                "assetType": "algorithm",
+                                "cryptoFunction": "digest",
+                                "library": "hmac",
+                                "name": "hmac.HMAC.hexdigest",
+                                "primitive": "mac"
+                            },
+                            "crypto_vulnerabilities": [],
+                            "end": 20,
+                            "endScoped": 20,
+                            "file_path": "farm-cockpit-app/oracle_erp.py",
+                            "id": 7,
+                            "lineHash": "b009b27ee438b5b58d3e1f4a9d0dfa61250bbe8c7bd6171071f7ce6f33b347e5",
+                            "start": 11,
+                            "startScoped": 11,
+                            "title": "hmac.HMAC.hexdigest",
+                            "tooltip": [
+                                "hmac.HMAC.hexdigest"
+                            ]
+                        }
+                    ],
+                    "file_id": "570e2bcf-b8cf-49b6-9858-058e1c2467ae",
+                    "full_name": "farm-cockpit-app/oracle_erp.py",
+                    "name": "oracle_erp.py",
+                    "num_artifacts": 8
+                },
+                {
+                    "crypto_info": [
+                        {
+                            "call_line": 95,
+                            "complianceLevels": [
+                                {
+                                    "label": "FIPS140-3-L1 non-compliant",
+                                    "message": "Use of non-approved hash algorithm MD5",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": true
+                                },
+                                {
+                                    "description": "Not Applicable: we only categorize asymmetric algorithms",
+                                    "label": "Not Applicable",
+                                    "message": "The asset has a symmetric primitive, so the Quantum Safe categorization is not applicable.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": false
+                                }
+                            ],
+                            "crypto_properties": {
+                                "algorithmFamily": "MD5",
+                                "assetType": "algorithm",
+                                "blockSize": "512",
+                                "digestSize": "128",
+                                "library": "hashlib",
+                                "name": "hashlib.md5",
+                                "oid": "1.2.840.113549.2.5",
+                                "primitive": "hash",
+                                "variant": "MD5"
+                            },
+                            "crypto_vulnerabilities": [
+                                {
+                                    "classification": "cwe327",
+                                    "debugMessage": "Use of broken or risky cryptographic algorithm: MD5",
+                                    "references": [
+                                        {
+                                            "context": {
+                                                "location": {
+                                                    "endColumn": 27,
+                                                    "fileName": "farm-cockpit-app/weather_client.py",
+                                                    "line": 95,
+                                                    "startColumn": 24
+                                                }
+                                            },
+                                            "type": "variant",
+                                            "value": "MD5"
+                                        }
+                                    ],
+                                    "type": "Definitive",
+                                    "vulnerabilityDocumentationReference": "https://cwe.mitre.org/data/definitions/327.html",
+                                    "vulnerabilityId": "2",
+                                    "vulnerabilityScore": "high"
+                                },
+                                {
+                                    "classification": "cwe328",
+                                    "debugMessage": "Use of weak hash algorithm: MD5",
+                                    "references": [
+                                        {
+                                            "context": {
+                                                "location": {
+                                                    "endColumn": 27,
+                                                    "fileName": "farm-cockpit-app/weather_client.py",
+                                                    "line": 95,
+                                                    "startColumn": 24
+                                                }
+                                            },
+                                            "type": "variant",
+                                            "value": "MD5"
+                                        }
+                                    ],
+                                    "type": "Definitive",
+                                    "vulnerabilityDocumentationReference": "https://cwe.mitre.org/data/definitions/328.html",
+                                    "vulnerabilityId": "12",
+                                    "vulnerabilityScore": "high"
+                                }
+                            ],
+                            "end": 27,
+                            "endScoped": 27,
+                            "file_path": "farm-cockpit-app/weather_client.py",
+                            "id": 0,
+                            "lineHash": "e3099bd457981b816dfca31c2ffe78a5fd741f27e749b1b4d77aefc1c6524417",
+                            "start": 24,
+                            "startScoped": 24,
+                            "title": "hashlib.md5",
+                            "tooltip": [
+                                "hashlib.md5"
+                            ]
+                        },
+                        {
+                            "call_line": 95,
+                            "complianceLevels": [
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm or primitive could not be discovered, which does not allow further categorization.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": true
+                                },
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm could not be discovered, which does not allow further categorization.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": true
+                                }
+                            ],
+                            "crypto_properties": {
+                                "assetType": "algorithm",
+                                "cryptoFunction": "digest",
+                                "library": "hashlib",
+                                "name": "hashlib.hash.hexdigest"
+                            },
+                            "crypto_vulnerabilities": [],
+                            "end": 42,
+                            "endScoped": 42,
+                            "file_path": "farm-cockpit-app/weather_client.py",
+                            "id": 1,
+                            "lineHash": "e3099bd457981b816dfca31c2ffe78a5fd741f27e749b1b4d77aefc1c6524417",
+                            "start": 33,
+                            "startScoped": 33,
+                            "title": "hashlib.hash.hexdigest",
+                            "tooltip": [
+                                "hashlib.hash.hexdigest"
+                            ]
+                        }
+                    ],
+                    "file_id": "acb0db3f-aebf-46cd-bef4-d6ab3ebad634",
+                    "full_name": "farm-cockpit-app/weather_client.py",
+                    "name": "weather_client.py",
+                    "num_artifacts": 2
+                },
+                {
+                    "crypto_info": [
+                        {
+                            "call_line": 27,
+                            "complianceLevels": [
+                                {
+                                    "label": "FIPS140-3-L1 capable",
+                                    "message": "Use of asymmetric key pair generation algorithm RSA is FIPS compliant, provided approved key sizes [2048, 3072, 4096] are used.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": true
+                                },
+                                {
+                                    "label": "Not Quantum Safe",
+                                    "message": "The asset has an asymmetric primitive and does not match with the Quantum Safe whitelists of OIDs and algorithms.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": true
+                                }
+                            ],
+                            "crypto_properties": {
+                                "assetType": "algorithm",
+                                "cryptoFunction": "keygen",
+                                "library": "cryptography",
+                                "name": "cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key",
+                                "primitive": "pke",
+                                "variant": "RSA"
+                            },
+                            "crypto_vulnerabilities": [
+                                {
+                                    "classification": "cwe327",
+                                    "debugMessage": "Use of non-quantum-resistant public-key algorithms (must be ML-KEM, ML-DSA, SLH-DSA): RSA",
+                                    "references": [
+                                        {
+                                            "context": {
+                                                "location": {
+                                                    "endColumn": 47,
+                                                    "fileName": "farm-cockpit-app/sensor_gateway.py",
+                                                    "line": 27,
+                                                    "startColumn": 27
+                                                }
+                                            },
+                                            "type": "variant",
+                                            "value": "RSA"
+                                        }
+                                    ],
+                                    "type": "Definitive",
+                                    "vulnerabilityDocumentationReference": "https://cwe.mitre.org/data/definitions/327.html",
+                                    "vulnerabilityId": "4",
+                                    "vulnerabilityScore": "high"
+                                },
+                                {
+                                    "classification": "cwe326",
+                                    "debugMessage": "Cryptographic keys should be robust. Use a key length of more than 1024 bits.",
+                                    "references": [
+                                        {
+                                            "context": {
+                                                "location": {
+                                                    "endColumn": 47,
+                                                    "fileName": "farm-cockpit-app/sensor_gateway.py",
+                                                    "line": 27,
+                                                    "startColumn": 27
+                                                }
+                                            },
+                                            "type": "variant",
+                                            "value": "RSA"
+                                        }
+                                    ],
+                                    "type": "Suggestive",
+                                    "vulnerabilityDocumentationReference": "https://cwe.mitre.org/data/definitions/326.html",
+                                    "vulnerabilityId": "18",
+                                    "vulnerabilityScore": "high"
+                                }
+                            ],
+                            "end": 47,
+                            "endScoped": 47,
+                            "file_path": "farm-cockpit-app/sensor_gateway.py",
+                            "id": 0,
+                            "lineHash": "cdde7434281cd00c51f9e49f51cb7a9ba5313127bc2f2fcfb063636d12e442d0",
+                            "start": 27,
+                            "startScoped": 27,
+                            "title": "cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key",
+                            "tooltip": [
+                                "cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key"
+                            ]
+                        },
+                        {
+                            "call_line": 76,
+                            "complianceLevels": [
+                                {
+                                    "label": "FIPS140-3-L1 compliant",
+                                    "message": "Use of FIPS approved message digest algorithm SHA-1.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": false
+                                },
+                                {
+                                    "description": "Not Applicable: we only categorize asymmetric algorithms",
+                                    "label": "Not Applicable",
+                                    "message": "The asset has a symmetric primitive, so the Quantum Safe categorization is not applicable.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": false
+                                }
+                            ],
+                            "crypto_properties": {
+                                "algorithmFamily": "SHA-1",
+                                "assetType": "algorithm",
+                                "blockSize": "512",
+                                "digestSize": "160",
+                                "library": "hashlib",
+                                "name": "hashlib.sha1",
+                                "oid": "1.3.14.3.2.18",
+                                "primitive": "hash",
+                                "variant": "SHA-1"
+                            },
+                            "crypto_vulnerabilities": [
+                                {
+                                    "classification": "cwe327",
+                                    "debugMessage": "Use of broken or risky cryptographic algorithm: SHA-1",
+                                    "references": [
+                                        {
+                                            "context": {
+                                                "location": {
+                                                    "endColumn": 28,
+                                                    "fileName": "farm-cockpit-app/sensor_gateway.py",
+                                                    "line": 76,
+                                                    "startColumn": 24
+                                                }
+                                            },
+                                            "type": "variant",
+                                            "value": "SHA-1"
+                                        }
+                                    ],
+                                    "type": "Definitive",
+                                    "vulnerabilityDocumentationReference": "https://cwe.mitre.org/data/definitions/327.html",
+                                    "vulnerabilityId": "2",
+                                    "vulnerabilityScore": "high"
+                                },
+                                {
+                                    "classification": "cwe328",
+                                    "debugMessage": "Use of weak hash algorithm: SHA-1",
+                                    "references": [
+                                        {
+                                            "context": {
+                                                "location": {
+                                                    "endColumn": 28,
+                                                    "fileName": "farm-cockpit-app/sensor_gateway.py",
+                                                    "line": 76,
+                                                    "startColumn": 24
+                                                }
+                                            },
+                                            "type": "variant",
+                                            "value": "SHA-1"
+                                        }
+                                    ],
+                                    "type": "Definitive",
+                                    "vulnerabilityDocumentationReference": "https://cwe.mitre.org/data/definitions/328.html",
+                                    "vulnerabilityId": "12",
+                                    "vulnerabilityScore": "high"
+                                }
+                            ],
+                            "end": 28,
+                            "endScoped": 28,
+                            "file_path": "farm-cockpit-app/sensor_gateway.py",
+                            "id": 1,
+                            "lineHash": "43587ff5e229aadafedd638631434c27ce527adac8a93c3b2112a0d92a00e504",
+                            "start": 24,
+                            "startScoped": 24,
+                            "title": "hashlib.sha1",
+                            "tooltip": [
+                                "hashlib.sha1"
+                            ]
+                        },
+                        {
+                            "call_line": 76,
+                            "complianceLevels": [
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm or primitive could not be discovered, which does not allow further categorization.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": true
+                                },
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm could not be discovered, which does not allow further categorization.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": true
+                                }
+                            ],
+                            "crypto_properties": {
+                                "assetType": "algorithm",
+                                "cryptoFunction": "digest",
+                                "library": "hashlib",
+                                "name": "hashlib.hash.hexdigest"
+                            },
+                            "crypto_vulnerabilities": [],
+                            "end": 43,
+                            "endScoped": 43,
+                            "file_path": "farm-cockpit-app/sensor_gateway.py",
+                            "id": 2,
+                            "lineHash": "43587ff5e229aadafedd638631434c27ce527adac8a93c3b2112a0d92a00e504",
+                            "start": 34,
+                            "startScoped": 34,
+                            "title": "hashlib.hash.hexdigest",
+                            "tooltip": [
+                                "hashlib.hash.hexdigest"
+                            ]
+                        },
+                        {
+                            "call_line": 84,
+                            "complianceLevels": [
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm or primitive could not be discovered, which does not allow further categorization.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": true
+                                },
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm could not be discovered, which does not allow further categorization.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": true
+                                }
+                            ],
+                            "crypto_properties": {
+                                "assetType": "algorithm",
+                                "cryptoFunction": "sign",
+                                "library": "cryptography",
+                                "name": "cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey.sign",
+                                "primitive": "signature"
+                            },
+                            "crypto_vulnerabilities": [],
+                            "end": 40,
+                            "endScoped": 40,
+                            "file_path": "farm-cockpit-app/sensor_gateway.py",
+                            "id": 5,
+                            "lineHash": "b7cc8fb84689c970377af1d50c63e39bb2b080c4ba7addf7b2985896ca342ba6",
+                            "start": 36,
+                            "startScoped": 36,
+                            "title": "cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey.sign",
+                            "tooltip": [
+                                "cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey.sign"
+                            ]
+                        },
+                        {
+                            "call_line": 86,
+                            "complianceLevels": [
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm or primitive could not be discovered, which does not allow further categorization.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": true
+                                },
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The asset primitive was not set, which does not allow further categorization.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": true
+                                }
+                            ],
+                            "crypto_properties": {
+                                "assetType": "algorithm",
+                                "library": "cryptography",
+                                "name": "cryptography.hazmat.primitives.asymmetric.padding.PKCS1v15",
+                                "padding": "pkcs1v15",
+                                "variant": "RSA-PKCS1-1.5"
+                            },
+                            "crypto_vulnerabilities": [
+                                {
+                                    "classification": "cwe327",
+                                    "debugMessage": "Use of non-quantum-resistant public-key algorithms (must be ML-KEM, ML-DSA, SLH-DSA): RSA-PKCS1-1.5",
+                                    "references": [
+                                        {
+                                            "context": {
+                                                "location": {
+                                                    "endColumn": 29,
+                                                    "fileName": "farm-cockpit-app/sensor_gateway.py",
+                                                    "line": 86,
+                                                    "startColumn": 21
+                                                }
+                                            },
+                                            "type": "variant",
+                                            "value": "RSA-PKCS1-1.5"
+                                        }
+                                    ],
+                                    "type": "Definitive",
+                                    "vulnerabilityDocumentationReference": "https://cwe.mitre.org/data/definitions/327.html",
+                                    "vulnerabilityId": "4",
+                                    "vulnerabilityScore": "high"
+                                }
+                            ],
+                            "end": 29,
+                            "endScoped": 29,
+                            "file_path": "farm-cockpit-app/sensor_gateway.py",
+                            "id": 3,
+                            "lineHash": "dc6a32c18720080e1990380741a0c1ff619ed5f1e07dec34cedeab4a159e42da",
+                            "start": 21,
+                            "startScoped": 21,
+                            "title": "cryptography.hazmat.primitives.asymmetric.padding.PKCS1v15",
+                            "tooltip": [
+                                "cryptography.hazmat.primitives.asymmetric.padding.PKCS1v15"
+                            ]
+                        },
+                        {
+                            "call_line": 87,
+                            "complianceLevels": [
+                                {
+                                    "label": "FIPS140-3-L1 compliant",
+                                    "message": "Use of FIPS approved message digest algorithm SHA-1.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": false
+                                },
+                                {
+                                    "description": "Not Applicable: we only categorize asymmetric algorithms",
+                                    "label": "Not Applicable",
+                                    "message": "The asset has a symmetric primitive, so the Quantum Safe categorization is not applicable.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": false
+                                }
+                            ],
+                            "crypto_properties": {
+                                "algorithmFamily": "SHA-1",
+                                "assetType": "algorithm",
+                                "blockSize": "512",
+                                "digestSize": "160",
+                                "library": "cryptography",
+                                "name": "cryptography.hazmat.primitives.hashes.SHA1",
+                                "oid": "1.3.14.3.2.18",
+                                "primitive": "hash",
+                                "variant": "SHA-1"
+                            },
+                            "crypto_vulnerabilities": [
+                                {
+                                    "classification": "cwe327",
+                                    "debugMessage": "Use of broken or risky cryptographic algorithm: SHA-1",
+                                    "references": [
+                                        {
+                                            "context": {
+                                                "location": {
+                                                    "endColumn": 24,
+                                                    "fileName": "farm-cockpit-app/sensor_gateway.py",
+                                                    "line": 87,
+                                                    "startColumn": 20
+                                                }
+                                            },
+                                            "type": "variant",
+                                            "value": "SHA-1"
+                                        }
+                                    ],
+                                    "type": "Definitive",
+                                    "vulnerabilityDocumentationReference": "https://cwe.mitre.org/data/definitions/327.html",
+                                    "vulnerabilityId": "2",
+                                    "vulnerabilityScore": "high"
+                                },
+                                {
+                                    "classification": "cwe328",
+                                    "debugMessage": "Use of weak hash algorithm: SHA-1",
+                                    "references": [
+                                        {
+                                            "context": {
+                                                "location": {
+                                                    "endColumn": 24,
+                                                    "fileName": "farm-cockpit-app/sensor_gateway.py",
+                                                    "line": 87,
+                                                    "startColumn": 20
+                                                }
+                                            },
+                                            "type": "variant",
+                                            "value": "SHA-1"
+                                        }
+                                    ],
+                                    "type": "Definitive",
+                                    "vulnerabilityDocumentationReference": "https://cwe.mitre.org/data/definitions/328.html",
+                                    "vulnerabilityId": "12",
+                                    "vulnerabilityScore": "high"
+                                }
+                            ],
+                            "end": 24,
+                            "endScoped": 24,
+                            "file_path": "farm-cockpit-app/sensor_gateway.py",
+                            "id": 4,
+                            "lineHash": "d8dc913322b411eda0f4ce6ae068f0c7f868d14140d449003fcc1e1491f1916c",
+                            "start": 20,
+                            "startScoped": 20,
+                            "title": "cryptography.hazmat.primitives.hashes.SHA1",
+                            "tooltip": [
+                                "cryptography.hazmat.primitives.hashes.SHA1"
+                            ]
+                        },
+                        {
+                            "call_line": 96,
+                            "complianceLevels": [
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm or primitive could not be discovered, which does not allow further categorization.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": true
+                                },
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm could not be discovered, which does not allow further categorization.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": true
+                                }
+                            ],
+                            "crypto_properties": {
+                                "assetType": "algorithm",
+                                "library": "cryptography",
+                                "name": "cryptography.hazmat.primitives.ciphers.Cipher"
+                            },
+                            "crypto_vulnerabilities": [],
+                            "end": 24,
+                            "endScoped": 24,
+                            "file_path": "farm-cockpit-app/sensor_gateway.py",
+                            "id": 6,
+                            "lineHash": "7b23c2c51ad038e8f9e483ad8c0d355719b14e34a73c8ece8548b76fd619ce88",
+                            "start": 18,
+                            "startScoped": 18,
+                            "title": "cryptography.hazmat.primitives.ciphers.Cipher",
+                            "tooltip": [
+                                "cryptography.hazmat.primitives.ciphers.Cipher"
+                            ]
+                        },
+                        {
+                            "call_line": 97,
+                            "complianceLevels": [
+                                {
+                                    "label": "FIPS140-3-L1 non-compliant",
+                                    "message": "Use of non-approved block-cipher algorithm 3DES",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": true
+                                },
+                                {
+                                    "description": "Not Applicable: we only categorize asymmetric algorithms",
+                                    "label": "Not Applicable",
+                                    "message": "The asset has a symmetric primitive, so the Quantum Safe categorization is not applicable.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": false
+                                }
+                            ],
+                            "crypto_properties": {
+                                "algorithmFamily": "3DES",
+                                "assetType": "algorithm",
+                                "blockSize": "64",
+                                "library": "cryptography",
+                                "name": "cryptography.hazmat.primitives.ciphers.algorithms.TripleDES",
+                                "oid": "1.3.36.3.1.3",
+                                "primitive": "block-cipher",
+                                "variant": "3DES"
+                            },
+                            "crypto_vulnerabilities": [
+                                {
+                                    "classification": "cwe327",
+                                    "debugMessage": "Use of broken or risky cryptographic algorithm: 3DES",
+                                    "references": [
+                                        {
+                                            "context": {
+                                                "location": {
+                                                    "endColumn": 33,
+                                                    "fileName": "farm-cockpit-app/sensor_gateway.py",
+                                                    "line": 97,
+                                                    "startColumn": 24
+                                                }
+                                            },
+                                            "type": "variant",
+                                            "value": "3DES"
+                                        }
+                                    ],
+                                    "type": "Definitive",
+                                    "vulnerabilityDocumentationReference": "https://cwe.mitre.org/data/definitions/327.html",
+                                    "vulnerabilityId": "2",
+                                    "vulnerabilityScore": "high"
+                                }
+                            ],
+                            "end": 33,
+                            "endScoped": 33,
+                            "file_path": "farm-cockpit-app/sensor_gateway.py",
+                            "id": 7,
+                            "lineHash": "5d0fbfa0664af27836ddbdcf12a3e4d72335f8c84c14e51695ec33826ef59cb9",
+                            "start": 24,
+                            "startScoped": 24,
+                            "title": "cryptography.hazmat.primitives.ciphers.algorithms.TripleDES",
+                            "tooltip": [
+                                "cryptography.hazmat.primitives.ciphers.algorithms.TripleDES"
+                            ]
+                        },
+                        {
+                            "call_line": 98,
+                            "complianceLevels": [
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm or primitive could not be discovered, which does not allow further categorization.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": true
+                                },
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm could not be discovered, which does not allow further categorization.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": true
+                                }
+                            ],
+                            "crypto_properties": {
+                                "assetType": "algorithm",
+                                "library": "cryptography",
+                                "mode": "cbc",
+                                "name": "cryptography.hazmat.primitives.ciphers.modes.CBC",
+                                "primitive": "block-cipher"
+                            },
+                            "crypto_vulnerabilities": [
+                                {
+                                    "classification": "cwe1204",
+                                    "debugMessage": "Use a dynamically-generated, random initialization vector (IV).",
+                                    "references": [
+                                        {
+                                            "context": {
+                                                "location": {
+                                                    "endColumn": 22,
+                                                    "fileName": "farm-cockpit-app/sensor_gateway.py",
+                                                    "line": 98,
+                                                    "startColumn": 19
+                                                }
+                                            },
+                                            "type": "primitive",
+                                            "value": "block-cipher"
+                                        },
+                                        {
+                                            "context": {
+                                                "location": {
+                                                    "endColumn": 22,
+                                                    "fileName": "farm-cockpit-app/sensor_gateway.py",
+                                                    "line": 98,
+                                                    "startColumn": 19
+                                                }
+                                            },
+                                            "type": "mode",
+                                            "value": "cbc"
+                                        }
+                                    ],
+                                    "type": "Suggestive",
+                                    "vulnerabilityDocumentationReference": "https://cwe.mitre.org/data/definitions/1204.html",
+                                    "vulnerabilityId": "20",
+                                    "vulnerabilityScore": "high"
+                                }
+                            ],
+                            "end": 22,
+                            "endScoped": 22,
+                            "file_path": "farm-cockpit-app/sensor_gateway.py",
+                            "id": 8,
+                            "lineHash": "1cb6de7c95ca265197176541db792efb34ebda2f2d4977c111f08ab94f80c05c",
+                            "start": 19,
+                            "startScoped": 19,
+                            "title": "cryptography.hazmat.primitives.ciphers.modes.CBC",
+                            "tooltip": [
+                                "cryptography.hazmat.primitives.ciphers.modes.CBC"
+                            ]
+                        },
+                        {
+                            "call_line": 101,
+                            "complianceLevels": [
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm or primitive could not be discovered, which does not allow further categorization.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": true
+                                },
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm could not be discovered, which does not allow further categorization.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": true
+                                }
+                            ],
+                            "crypto_properties": {
+                                "assetType": "algorithm",
+                                "cryptoFunction": "encrypt",
+                                "library": "cryptography",
+                                "name": "cryptography.hazmat.primitives.ciphers.Cipher.encryptor"
+                            },
+                            "crypto_vulnerabilities": [],
+                            "end": 31,
+                            "endScoped": 31,
+                            "file_path": "farm-cockpit-app/sensor_gateway.py",
+                            "id": 9,
+                            "lineHash": "3c77ea8763546fb0d3a05e2e8a6ff277b7b6a2caef89a6bbdb98088fec8b65e3",
+                            "start": 22,
+                            "startScoped": 22,
+                            "title": "cryptography.hazmat.primitives.ciphers.Cipher.encryptor",
+                            "tooltip": [
+                                "cryptography.hazmat.primitives.ciphers.Cipher.encryptor"
+                            ]
+                        },
+                        {
+                            "call_line": 104,
+                            "complianceLevels": [
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm or primitive could not be discovered, which does not allow further categorization.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": true
+                                },
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm could not be discovered, which does not allow further categorization.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": true
+                                }
+                            ],
+                            "crypto_properties": {
+                                "assetType": "algorithm",
+                                "library": "cryptography",
+                                "name": "cryptography.hazmat.primitives.ciphers.CipherContext.update"
+                            },
+                            "crypto_vulnerabilities": [],
+                            "end": 26,
+                            "endScoped": 26,
+                            "file_path": "farm-cockpit-app/sensor_gateway.py",
+                            "id": 10,
+                            "lineHash": "119c15d8570389c6ddec96b1d67fb57002f12874d9b859cace6c5a8c5c56742d",
+                            "start": 20,
+                            "startScoped": 20,
+                            "title": "cryptography.hazmat.primitives.ciphers.CipherContext.update",
+                            "tooltip": [
+                                "cryptography.hazmat.primitives.ciphers.CipherContext.update"
+                            ]
+                        },
+                        {
+                            "call_line": 104,
+                            "complianceLevels": [
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm or primitive could not be discovered, which does not allow further categorization.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": true
+                                },
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm could not be discovered, which does not allow further categorization.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": true
+                                }
+                            ],
+                            "crypto_properties": {
+                                "assetType": "algorithm",
+                                "library": "cryptography",
+                                "name": "cryptography.hazmat.primitives.ciphers.CipherContext.finalize"
+                            },
+                            "crypto_vulnerabilities": [],
+                            "end": 47,
+                            "endScoped": 47,
+                            "file_path": "farm-cockpit-app/sensor_gateway.py",
+                            "id": 11,
+                            "lineHash": "119c15d8570389c6ddec96b1d67fb57002f12874d9b859cace6c5a8c5c56742d",
+                            "start": 39,
+                            "startScoped": 39,
+                            "title": "cryptography.hazmat.primitives.ciphers.CipherContext.finalize",
+                            "tooltip": [
+                                "cryptography.hazmat.primitives.ciphers.CipherContext.finalize"
+                            ]
+                        }
+                    ],
+                    "file_id": "c3ca1669-3c6b-43c5-8842-c23521d2db0c",
+                    "full_name": "farm-cockpit-app/sensor_gateway.py",
+                    "name": "sensor_gateway.py",
+                    "num_artifacts": 12
+                },
+                {
+                    "crypto_info": [
+                        {
+                            "call_line": 30,
+                            "complianceLevels": [
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm or primitive could not be discovered, which does not allow further categorization.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": true
+                                },
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm could not be discovered, which does not allow further categorization.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": true
+                                }
+                            ],
+                            "crypto_properties": {
+                                "assetType": "algorithm",
+                                "cryptoFunction": "keygen",
+                                "library": "cryptography",
+                                "name": "cryptography.hazmat.primitives.asymmetric.ec.generate_private_key",
+                                "primitive": "pke"
+                            },
+                            "crypto_vulnerabilities": [],
+                            "end": 45,
+                            "endScoped": 45,
+                            "file_path": "farm-cockpit-app/watsonx_pipeline.py",
+                            "id": 0,
+                            "lineHash": "7e42ee6dcb83c6c09f76a41aa7a251a1dcaa49c2f0850753642eff1bad03d1bd",
+                            "start": 25,
+                            "startScoped": 25,
+                            "title": "cryptography.hazmat.primitives.asymmetric.ec.generate_private_key",
+                            "tooltip": [
+                                "cryptography.hazmat.primitives.asymmetric.ec.generate_private_key"
+                            ]
+                        },
+                        {
+                            "call_line": 31,
+                            "complianceLevels": [
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm or primitive could not be discovered, which does not allow further categorization.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": true
+                                },
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm could not be discovered, which does not allow further categorization.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": true
+                                }
+                            ],
+                            "crypto_properties": {
+                                "assetType": "algorithm",
+                                "ellipticCurve": "secg/secp256r1",
+                                "library": "cryptography",
+                                "name": "cryptography.hazmat.primitives.asymmetric.ec.SECP256R1",
+                                "oid": "1.2.840.10045.3.1.7",
+                                "privateKeySize": "256",
+                                "publicKeySize": "256"
+                            },
+                            "crypto_vulnerabilities": [],
+                            "end": 17,
+                            "endScoped": 17,
+                            "file_path": "farm-cockpit-app/watsonx_pipeline.py",
+                            "id": 1,
+                            "lineHash": "803a37e69a89e0456a110f1acbd712174a42e264841da8617000a723962b62b3",
+                            "start": 8,
+                            "startScoped": 8,
+                            "title": "cryptography.hazmat.primitives.asymmetric.ec.SECP256R1",
+                            "tooltip": [
+                                "cryptography.hazmat.primitives.asymmetric.ec.SECP256R1"
+                            ]
+                        },
+                        {
+                            "call_line": 79,
+                            "complianceLevels": [
+                                {
+                                    "label": "FIPS140-3-L1 capable",
+                                    "message": "Use of key agreement algorithm ECDH is FIPS compliant, provided approved elliptic curves [B-233, B-283, B-409, B-571, K-233, K283, K-409, K-571, P-224, P-256, P-384, P-521] are used.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": true
+                                },
+                                {
+                                    "label": "Not Quantum Safe",
+                                    "message": "The asset has an asymmetric primitive and does not match with the Quantum Safe whitelists of OIDs and algorithms.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": true
+                                }
+                            ],
+                            "crypto_properties": {
+                                "algorithmFamily": "ECDH",
+                                "assetType": "algorithm",
+                                "library": "cryptography",
+                                "name": "cryptography.hazmat.primitives.asymmetric.ec.ECDH",
+                                "oid": "1.3.132.1.12",
+                                "primitive": "key-agree",
+                                "variant": "ECDH"
+                            },
+                            "crypto_vulnerabilities": [
+                                {
+                                    "classification": "cwe327",
+                                    "debugMessage": "Use of non-quantum-resistant public-key algorithms (must be ML-KEM, ML-DSA, SLH-DSA): ECDH",
+                                    "references": [
+                                        {
+                                            "context": {
+                                                "location": {
+                                                    "endColumn": 53,
+                                                    "fileName": "farm-cockpit-app/watsonx_pipeline.py",
+                                                    "line": 79,
+                                                    "startColumn": 49
+                                                }
+                                            },
+                                            "type": "variant",
+                                            "value": "ECDH"
+                                        }
+                                    ],
+                                    "type": "Definitive",
+                                    "vulnerabilityDocumentationReference": "https://cwe.mitre.org/data/definitions/327.html",
+                                    "vulnerabilityId": "4",
+                                    "vulnerabilityScore": "high"
+                                }
+                            ],
+                            "end": 53,
+                            "endScoped": 53,
+                            "file_path": "farm-cockpit-app/watsonx_pipeline.py",
+                            "id": 2,
+                            "lineHash": "631a9897dad8b556b01bb4e91f01a96aba69b49d375aacc192dd6532412bf2a6",
+                            "start": 49,
+                            "startScoped": 49,
+                            "title": "cryptography.hazmat.primitives.asymmetric.ec.ECDH",
+                            "tooltip": [
+                                "cryptography.hazmat.primitives.asymmetric.ec.ECDH"
+                            ]
+                        },
+                        {
+                            "call_line": 80,
+                            "complianceLevels": [
+                                {
+                                    "label": "FIPS140-3-L1 capable",
+                                    "message": "Use of KDF algorithm PBKDF2 is FIPS compliant, provided approved hash algorithms [SHA2-224, SHA2-256, SHA2-384, SHA2-512, SHA2-512/224, SHA2-512/256, SHA3-224, SHA3-256, SHA3-384, SHA3-512] are used.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": true
+                                },
+                                {
+                                    "description": "Not Applicable: we only categorize asymmetric algorithms",
+                                    "label": "Not Applicable",
+                                    "message": "The asset has a symmetric primitive, so the Quantum Safe categorization is not applicable.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": false
+                                }
+                            ],
+                            "crypto_properties": {
+                                "algorithmFamily": "PBKDF2",
+                                "assetType": "algorithm",
+                                "library": "cryptography",
+                                "name": "cryptography.hazmat.primitives.kdf.pbkdf2.PBKDF2HMAC",
+                                "primitive": "kdf",
+                                "variant": "PBKDF2"
+                            },
+                            "crypto_vulnerabilities": [],
+                            "end": 25,
+                            "endScoped": 25,
+                            "file_path": "farm-cockpit-app/watsonx_pipeline.py",
+                            "id": 3,
+                            "lineHash": "088880f06ce3b5064d520497180f629fa26e9377f24c0aee237e462301abd078",
+                            "start": 15,
+                            "startScoped": 15,
+                            "title": "cryptography.hazmat.primitives.kdf.pbkdf2.PBKDF2HMAC",
+                            "tooltip": [
+                                "cryptography.hazmat.primitives.kdf.pbkdf2.PBKDF2HMAC"
+                            ]
+                        },
+                        {
+                            "call_line": 81,
+                            "complianceLevels": [
+                                {
+                                    "label": "FIPS140-3-L1 compliant",
+                                    "message": "Use of FIPS approved message digest algorithm SHA-256.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": false
+                                },
+                                {
+                                    "description": "Not Applicable: we only categorize asymmetric algorithms",
+                                    "label": "Not Applicable",
+                                    "message": "The asset has a symmetric primitive, so the Quantum Safe categorization is not applicable.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": false
+                                }
+                            ],
+                            "crypto_properties": {
+                                "algorithmFamily": "SHA-2",
+                                "assetType": "algorithm",
+                                "blockSize": "512",
+                                "digestSize": "256",
+                                "library": "cryptography",
+                                "name": "cryptography.hazmat.primitives.hashes.SHA256",
+                                "oid": "2.16.840.1.101.3.4.2.1",
+                                "primitive": "hash",
+                                "variant": "SHA-256"
+                            },
+                            "crypto_vulnerabilities": [
+                                {
+                                    "classification": "cwe759",
+                                    "debugMessage": "Hashes should include an unpredictable salt.",
+                                    "references": [
+                                        {
+                                            "context": {
+                                                "location": {
+                                                    "endColumn": 36,
+                                                    "fileName": "farm-cockpit-app/watsonx_pipeline.py",
+                                                    "line": 81,
+                                                    "startColumn": 30
+                                                }
+                                            },
+                                            "type": "variant",
+                                            "value": "SHA-256"
+                                        }
+                                    ],
+                                    "type": "Suggestive",
+                                    "vulnerabilityDocumentationReference": "https://cwe.mitre.org/data/definitions/759.html",
+                                    "vulnerabilityId": "10",
+                                    "vulnerabilityScore": "low"
+                                }
+                            ],
+                            "end": 36,
+                            "endScoped": 36,
+                            "file_path": "farm-cockpit-app/watsonx_pipeline.py",
+                            "id": 4,
+                            "lineHash": "3c898f9ffa4e52db85e76e88b16b3fabe6f8086c28c885713534a3c93d8fea50",
+                            "start": 30,
+                            "startScoped": 30,
+                            "title": "cryptography.hazmat.primitives.hashes.SHA256",
+                            "tooltip": [
+                                "cryptography.hazmat.primitives.hashes.SHA256"
+                            ]
+                        },
+                        {
+                            "call_line": 87,
+                            "complianceLevels": [
+                                {
+                                    "label": "FIPS140-3-L1 capable",
+                                    "message": "Use of KDF algorithm PBKDF2 is FIPS compliant, provided approved hash algorithms [SHA2-224, SHA2-256, SHA2-384, SHA2-512, SHA2-512/224, SHA2-512/256, SHA3-224, SHA3-256, SHA3-384, SHA3-512] are used.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": true
+                                },
+                                {
+                                    "description": "Not Applicable: we only categorize asymmetric algorithms",
+                                    "label": "Not Applicable",
+                                    "message": "The asset has a symmetric primitive, so the Quantum Safe categorization is not applicable.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": false
+                                }
+                            ],
+                            "crypto_properties": {
+                                "algorithmFamily": "PBKDF2",
+                                "assetType": "algorithm",
+                                "cryptoFunction": "keyderive",
+                                "library": "cryptography",
+                                "name": "cryptography.hazmat.primitives.kdf.pbkdf2.PBKDF2HMAC.derive",
+                                "primitive": "kdf",
+                                "variant": "PBKDF2"
+                            },
+                            "crypto_vulnerabilities": [],
+                            "end": 26,
+                            "endScoped": 26,
+                            "file_path": "farm-cockpit-app/watsonx_pipeline.py",
+                            "id": 5,
+                            "lineHash": "fa99f21642aed180ae9ceffcbd7ceb3e5782bad1504e9262283327b457e54473",
+                            "start": 20,
+                            "startScoped": 20,
+                            "title": "cryptography.hazmat.primitives.kdf.pbkdf2.PBKDF2HMAC.derive",
+                            "tooltip": [
+                                "cryptography.hazmat.primitives.kdf.pbkdf2.PBKDF2HMAC.derive"
+                            ]
+                        }
+                    ],
+                    "file_id": "64eeb206-ad51-4e3d-8b4b-959d28f47958",
+                    "full_name": "farm-cockpit-app/watsonx_pipeline.py",
+                    "name": "watsonx_pipeline.py",
+                    "num_artifacts": 6
+                },
+                {
+                    "crypto_info": [
+                        {
+                            "call_line": 30,
+                            "complianceLevels": [
+                                {
+                                    "label": "FIPS140-3-L1 capable",
+                                    "message": "Use of asymmetric key pair generation algorithm RSA is FIPS compliant, provided approved key sizes [2048, 3072, 4096] are used.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": true
+                                },
+                                {
+                                    "label": "Not Quantum Safe",
+                                    "message": "The asset has an asymmetric primitive and does not match with the Quantum Safe whitelists of OIDs and algorithms.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": true
+                                }
+                            ],
+                            "crypto_properties": {
+                                "assetType": "algorithm",
+                                "cryptoFunction": "keygen",
+                                "library": "cryptography",
+                                "name": "cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key",
+                                "primitive": "pke",
+                                "variant": "RSA"
+                            },
+                            "crypto_vulnerabilities": [
+                                {
+                                    "classification": "cwe327",
+                                    "debugMessage": "Use of non-quantum-resistant public-key algorithms (must be ML-KEM, ML-DSA, SLH-DSA): RSA",
+                                    "references": [
+                                        {
+                                            "context": {
+                                                "location": {
+                                                    "endColumn": 44,
+                                                    "fileName": "farm-cockpit-app/crypto_utils.py",
+                                                    "line": 30,
+                                                    "startColumn": 24
+                                                }
+                                            },
+                                            "type": "variant",
+                                            "value": "RSA"
+                                        }
+                                    ],
+                                    "type": "Definitive",
+                                    "vulnerabilityDocumentationReference": "https://cwe.mitre.org/data/definitions/327.html",
+                                    "vulnerabilityId": "4",
+                                    "vulnerabilityScore": "high"
+                                },
+                                {
+                                    "classification": "cwe326",
+                                    "debugMessage": "Cryptographic keys should be robust. Use a key length of more than 1024 bits.",
+                                    "references": [
+                                        {
+                                            "context": {
+                                                "location": {
+                                                    "endColumn": 44,
+                                                    "fileName": "farm-cockpit-app/crypto_utils.py",
+                                                    "line": 30,
+                                                    "startColumn": 24
+                                                }
+                                            },
+                                            "type": "variant",
+                                            "value": "RSA"
+                                        }
+                                    ],
+                                    "type": "Suggestive",
+                                    "vulnerabilityDocumentationReference": "https://cwe.mitre.org/data/definitions/326.html",
+                                    "vulnerabilityId": "18",
+                                    "vulnerabilityScore": "high"
+                                }
+                            ],
+                            "end": 44,
+                            "endScoped": 44,
+                            "file_path": "farm-cockpit-app/crypto_utils.py",
+                            "id": 0,
+                            "lineHash": "3f946fe202e5814a365fb6c6bcc11062d4469894ededacebb5a2c233d97578fa",
+                            "start": 24,
+                            "startScoped": 24,
+                            "title": "cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key",
+                            "tooltip": [
+                                "cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key"
+                            ]
+                        },
+                        {
+                            "call_line": 39,
+                            "complianceLevels": [
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm or primitive could not be discovered, which does not allow further categorization.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": true
+                                },
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm could not be discovered, which does not allow further categorization.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": true
+                                }
+                            ],
+                            "crypto_properties": {
+                                "assetType": "algorithm",
+                                "cryptoFunction": "keygen",
+                                "library": "cryptography",
+                                "name": "cryptography.hazmat.primitives.asymmetric.ec.generate_private_key",
+                                "primitive": "pke"
+                            },
+                            "crypto_vulnerabilities": [],
+                            "end": 44,
+                            "endScoped": 44,
+                            "file_path": "farm-cockpit-app/crypto_utils.py",
+                            "id": 1,
+                            "lineHash": "ebd691fcdb28ba970ff93fef213cba149f7a70bff2e126a005006592aa98b536",
+                            "start": 24,
+                            "startScoped": 24,
+                            "title": "cryptography.hazmat.primitives.asymmetric.ec.generate_private_key",
+                            "tooltip": [
+                                "cryptography.hazmat.primitives.asymmetric.ec.generate_private_key"
+                            ]
+                        },
+                        {
+                            "call_line": 40,
+                            "complianceLevels": [
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm or primitive could not be discovered, which does not allow further categorization.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": true
+                                },
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm could not be discovered, which does not allow further categorization.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": true
+                                }
+                            ],
+                            "crypto_properties": {
+                                "assetType": "algorithm",
+                                "ellipticCurve": "secg/secp256r1",
+                                "library": "cryptography",
+                                "name": "cryptography.hazmat.primitives.asymmetric.ec.SECP256R1",
+                                "oid": "1.2.840.10045.3.1.7",
+                                "privateKeySize": "256",
+                                "publicKeySize": "256"
+                            },
+                            "crypto_vulnerabilities": [],
+                            "end": 17,
+                            "endScoped": 17,
+                            "file_path": "farm-cockpit-app/crypto_utils.py",
+                            "id": 2,
+                            "lineHash": "6f192f1b3980f2bbd550f632020b83a3d03983294eee14eb644b9e08070ae64f",
+                            "start": 8,
+                            "startScoped": 8,
+                            "title": "cryptography.hazmat.primitives.asymmetric.ec.SECP256R1",
+                            "tooltip": [
+                                "cryptography.hazmat.primitives.asymmetric.ec.SECP256R1"
+                            ]
+                        },
+                        {
+                            "call_line": 56,
+                            "complianceLevels": [
+                                {
+                                    "label": "FIPS140-3-L1 capable",
+                                    "message": "Use of key agreement algorithm ECDH is FIPS compliant, provided approved elliptic curves [B-233, B-283, B-409, B-571, K-233, K283, K-409, K-571, P-224, P-256, P-384, P-521] are used.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": true
+                                },
+                                {
+                                    "label": "Not Quantum Safe",
+                                    "message": "The asset has an asymmetric primitive and does not match with the Quantum Safe whitelists of OIDs and algorithms.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": true
+                                }
+                            ],
+                            "crypto_properties": {
+                                "algorithmFamily": "ECDH",
+                                "assetType": "algorithm",
+                                "library": "cryptography",
+                                "name": "cryptography.hazmat.primitives.asymmetric.ec.ECDH",
+                                "oid": "1.3.132.1.12",
+                                "primitive": "key-agree",
+                                "variant": "ECDH"
+                            },
+                            "crypto_vulnerabilities": [
+                                {
+                                    "classification": "cwe327",
+                                    "debugMessage": "Use of non-quantum-resistant public-key algorithms (must be ML-KEM, ML-DSA, SLH-DSA): ECDH",
+                                    "references": [
+                                        {
+                                            "context": {
+                                                "location": {
+                                                    "endColumn": 48,
+                                                    "fileName": "farm-cockpit-app/crypto_utils.py",
+                                                    "line": 56,
+                                                    "startColumn": 44
+                                                }
+                                            },
+                                            "type": "variant",
+                                            "value": "ECDH"
+                                        }
+                                    ],
+                                    "type": "Definitive",
+                                    "vulnerabilityDocumentationReference": "https://cwe.mitre.org/data/definitions/327.html",
+                                    "vulnerabilityId": "4",
+                                    "vulnerabilityScore": "high"
+                                }
+                            ],
+                            "end": 48,
+                            "endScoped": 48,
+                            "file_path": "farm-cockpit-app/crypto_utils.py",
+                            "id": 3,
+                            "lineHash": "3bc254e6ae909cc4040c5b5e9afc34b7d5e7f06570bc5f98f6d851d1200e339f",
+                            "start": 44,
+                            "startScoped": 44,
+                            "title": "cryptography.hazmat.primitives.asymmetric.ec.ECDH",
+                            "tooltip": [
+                                "cryptography.hazmat.primitives.asymmetric.ec.ECDH"
+                            ]
+                        },
+                        {
+                            "call_line": 57,
+                            "complianceLevels": [
+                                {
+                                    "label": "FIPS140-3-L1 capable",
+                                    "message": "Use of KDF algorithm PBKDF2 is FIPS compliant, provided approved hash algorithms [SHA2-224, SHA2-256, SHA2-384, SHA2-512, SHA2-512/224, SHA2-512/256, SHA3-224, SHA3-256, SHA3-384, SHA3-512] are used.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": true
+                                },
+                                {
+                                    "description": "Not Applicable: we only categorize asymmetric algorithms",
+                                    "label": "Not Applicable",
+                                    "message": "The asset has a symmetric primitive, so the Quantum Safe categorization is not applicable.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": false
+                                }
+                            ],
+                            "crypto_properties": {
+                                "algorithmFamily": "PBKDF2",
+                                "assetType": "algorithm",
+                                "library": "cryptography",
+                                "name": "cryptography.hazmat.primitives.kdf.pbkdf2.PBKDF2HMAC",
+                                "primitive": "kdf",
+                                "variant": "PBKDF2"
+                            },
+                            "crypto_vulnerabilities": [],
+                            "end": 21,
+                            "endScoped": 21,
+                            "file_path": "farm-cockpit-app/crypto_utils.py",
+                            "id": 4,
+                            "lineHash": "8b88dcccffc6b201cbdfeaae76fdca421bf2be4f37826af50440dbbce0790680",
+                            "start": 11,
+                            "startScoped": 11,
+                            "title": "cryptography.hazmat.primitives.kdf.pbkdf2.PBKDF2HMAC",
+                            "tooltip": [
+                                "cryptography.hazmat.primitives.kdf.pbkdf2.PBKDF2HMAC"
+                            ]
+                        },
+                        {
+                            "call_line": 58,
+                            "complianceLevels": [
+                                {
+                                    "label": "FIPS140-3-L1 compliant",
+                                    "message": "Use of FIPS approved message digest algorithm SHA-256.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": false
+                                },
+                                {
+                                    "description": "Not Applicable: we only categorize asymmetric algorithms",
+                                    "label": "Not Applicable",
+                                    "message": "The asset has a symmetric primitive, so the Quantum Safe categorization is not applicable.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": false
+                                }
+                            ],
+                            "crypto_properties": {
+                                "algorithmFamily": "SHA-2",
+                                "assetType": "algorithm",
+                                "blockSize": "512",
+                                "digestSize": "256",
+                                "library": "cryptography",
+                                "name": "cryptography.hazmat.primitives.hashes.SHA256",
+                                "oid": "2.16.840.1.101.3.4.2.1",
+                                "primitive": "hash",
+                                "variant": "SHA-256"
+                            },
+                            "crypto_vulnerabilities": [
+                                {
+                                    "classification": "cwe759",
+                                    "debugMessage": "Hashes should include an unpredictable salt.",
+                                    "references": [
+                                        {
+                                            "context": {
+                                                "location": {
+                                                    "endColumn": 32,
+                                                    "fileName": "farm-cockpit-app/crypto_utils.py",
+                                                    "line": 58,
+                                                    "startColumn": 26
+                                                }
+                                            },
+                                            "type": "variant",
+                                            "value": "SHA-256"
+                                        }
+                                    ],
+                                    "type": "Suggestive",
+                                    "vulnerabilityDocumentationReference": "https://cwe.mitre.org/data/definitions/759.html",
+                                    "vulnerabilityId": "10",
+                                    "vulnerabilityScore": "low"
+                                }
+                            ],
+                            "end": 32,
+                            "endScoped": 32,
+                            "file_path": "farm-cockpit-app/crypto_utils.py",
+                            "id": 5,
+                            "lineHash": "d37c6d7862be1c2087a025f04f9d3fdf1c726cbaa89d2f4cefd50b0c9299285c",
+                            "start": 26,
+                            "startScoped": 26,
+                            "title": "cryptography.hazmat.primitives.hashes.SHA256",
+                            "tooltip": [
+                                "cryptography.hazmat.primitives.hashes.SHA256"
+                            ]
+                        },
+                        {
+                            "call_line": 64,
+                            "complianceLevels": [
+                                {
+                                    "label": "FIPS140-3-L1 capable",
+                                    "message": "Use of KDF algorithm PBKDF2 is FIPS compliant, provided approved hash algorithms [SHA2-224, SHA2-256, SHA2-384, SHA2-512, SHA2-512/224, SHA2-512/256, SHA3-224, SHA3-256, SHA3-384, SHA3-512] are used.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": true
+                                },
+                                {
+                                    "description": "Not Applicable: we only categorize asymmetric algorithms",
+                                    "label": "Not Applicable",
+                                    "message": "The asset has a symmetric primitive, so the Quantum Safe categorization is not applicable.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": false
+                                }
+                            ],
+                            "crypto_properties": {
+                                "algorithmFamily": "PBKDF2",
+                                "assetType": "algorithm",
+                                "cryptoFunction": "keyderive",
+                                "library": "cryptography",
+                                "name": "cryptography.hazmat.primitives.kdf.pbkdf2.PBKDF2HMAC.derive",
+                                "primitive": "kdf",
+                                "variant": "PBKDF2"
+                            },
+                            "crypto_vulnerabilities": [],
+                            "end": 22,
+                            "endScoped": 22,
+                            "file_path": "farm-cockpit-app/crypto_utils.py",
+                            "id": 6,
+                            "lineHash": "6fcb35e8cb2ee66a0f31a229c9946a8d160daa3c7644b2e019a3f29b6072257f",
+                            "start": 16,
+                            "startScoped": 16,
+                            "title": "cryptography.hazmat.primitives.kdf.pbkdf2.PBKDF2HMAC.derive",
+                            "tooltip": [
+                                "cryptography.hazmat.primitives.kdf.pbkdf2.PBKDF2HMAC.derive"
+                            ]
+                        },
+                        {
+                            "call_line": 72,
+                            "complianceLevels": [
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm or primitive could not be discovered, which does not allow further categorization.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": true
+                                },
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm could not be discovered, which does not allow further categorization.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": true
+                                }
+                            ],
+                            "crypto_properties": {
+                                "assetType": "algorithm",
+                                "cryptoFunction": "sign",
+                                "library": "cryptography",
+                                "name": "cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey.sign",
+                                "primitive": "signature"
+                            },
+                            "crypto_vulnerabilities": [],
+                            "end": 33,
+                            "endScoped": 33,
+                            "file_path": "farm-cockpit-app/crypto_utils.py",
+                            "id": 9,
+                            "lineHash": "1469dcfe2e220d4f8c96a7dad5d0166fcf484f9943152f65bd20a2dd03ed397f",
+                            "start": 29,
+                            "startScoped": 29,
+                            "title": "cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey.sign",
+                            "tooltip": [
+                                "cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey.sign"
+                            ]
+                        },
+                        {
+                            "call_line": 74,
+                            "complianceLevels": [
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The cryptographic algorithm or primitive could not be discovered, which does not allow further categorization.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": true
+                                },
+                                {
+                                    "description": "Unknown Compliance",
+                                    "label": "Unknown",
+                                    "message": "The asset primitive was not set, which does not allow further categorization.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": true
+                                }
+                            ],
+                            "crypto_properties": {
+                                "assetType": "algorithm",
+                                "library": "cryptography",
+                                "name": "cryptography.hazmat.primitives.asymmetric.padding.PKCS1v15",
+                                "padding": "pkcs1v15",
+                                "variant": "RSA-PKCS1-1.5"
+                            },
+                            "crypto_vulnerabilities": [
+                                {
+                                    "classification": "cwe327",
+                                    "debugMessage": "Use of non-quantum-resistant public-key algorithms (must be ML-KEM, ML-DSA, SLH-DSA): RSA-PKCS1-1.5",
+                                    "references": [
+                                        {
+                                            "context": {
+                                                "location": {
+                                                    "endColumn": 25,
+                                                    "fileName": "farm-cockpit-app/crypto_utils.py",
+                                                    "line": 74,
+                                                    "startColumn": 17
+                                                }
+                                            },
+                                            "type": "variant",
+                                            "value": "RSA-PKCS1-1.5"
+                                        }
+                                    ],
+                                    "type": "Definitive",
+                                    "vulnerabilityDocumentationReference": "https://cwe.mitre.org/data/definitions/327.html",
+                                    "vulnerabilityId": "4",
+                                    "vulnerabilityScore": "high"
+                                }
+                            ],
+                            "end": 25,
+                            "endScoped": 25,
+                            "file_path": "farm-cockpit-app/crypto_utils.py",
+                            "id": 7,
+                            "lineHash": "6fa2c3897a664b01c851c14720221ec6df63f73b206603491a2f4d103c4aecb4",
+                            "start": 17,
+                            "startScoped": 17,
+                            "title": "cryptography.hazmat.primitives.asymmetric.padding.PKCS1v15",
+                            "tooltip": [
+                                "cryptography.hazmat.primitives.asymmetric.padding.PKCS1v15"
+                            ]
+                        },
+                        {
+                            "call_line": 75,
+                            "complianceLevels": [
+                                {
+                                    "label": "FIPS140-3-L1 compliant",
+                                    "message": "Use of FIPS approved message digest algorithm SHA-256.",
+                                    "type": "fips140-3-l1",
+                                    "unCompliant": false
+                                },
+                                {
+                                    "description": "Not Applicable: we only categorize asymmetric algorithms",
+                                    "label": "Not Applicable",
+                                    "message": "The asset has a symmetric primitive, so the Quantum Safe categorization is not applicable.",
+                                    "type": "quantum_safe",
+                                    "unCompliant": false
+                                }
+                            ],
+                            "crypto_properties": {
+                                "algorithmFamily": "SHA-2",
+                                "assetType": "algorithm",
+                                "blockSize": "512",
+                                "digestSize": "256",
+                                "library": "cryptography",
+                                "name": "cryptography.hazmat.primitives.hashes.SHA256",
+                                "oid": "2.16.840.1.101.3.4.2.1",
+                                "primitive": "hash",
+                                "variant": "SHA-256"
+                            },
+                            "crypto_vulnerabilities": [
+                                {
+                                    "classification": "cwe759",
+                                    "debugMessage": "Hashes should include an unpredictable salt.",
+                                    "references": [
+                                        {
+                                            "context": {
+                                                "location": {
+                                                    "endColumn": 22,
+                                                    "fileName": "farm-cockpit-app/crypto_utils.py",
+                                                    "line": 75,
+                                                    "startColumn": 16
+                                                }
+                                            },
+                                            "type": "variant",
+                                            "value": "SHA-256"
+                                        }
+                                    ],
+                                    "type": "Suggestive",
+                                    "vulnerabilityDocumentationReference": "https://cwe.mitre.org/data/definitions/759.html",
+                                    "vulnerabilityId": "10",
+                                    "vulnerabilityScore": "low"
+                                }
+                            ],
+                            "end": 22,
+                            "endScoped": 22,
+                            "file_path": "farm-cockpit-app/crypto_utils.py",
+                            "id": 8,
+                            "lineHash": "e3701f55acb74ac917777d4a814e8e0217f40c5725015635a270768bb212d31b",
+                            "start": 16,
+                            "startScoped": 16,
+                            "title": "cryptography.hazmat.primitives.hashes.SHA256",
+                            "tooltip": [
+                                "cryptography.hazmat.primitives.hashes.SHA256"
+                            ]
+                        }
+                    ],
+                    "file_id": "12167ffd-1740-4cdf-bba7-ee7ca6cc0e21",
+                    "full_name": "farm-cockpit-app/crypto_utils.py",
+                    "name": "crypto_utils.py",
+                    "num_artifacts": 10
+                }
+            ],
+            "file_type": "py"
+        }
+    ],
+    "metadata": {
+        "properties": [],
+        "provider": {
+            "name": "IBM Quantum Safe Explorer",
+            "version": "2.3.2.1"
+        }
+    },
+    "name": "crypto artifacts",
+    "num_artifacts": 38,
+    "repositoryId": "farm-cockpit-app",
+    "repositoryUrl": "https://github.com/Monali-B-creator/farm-cockpit-app.git",
+    "scanId": "7f3ed6f7091a421d9d5a14b9e09987d1",
+    "scanTime": "2026-08-24T05:40:28.414299Z"
+}

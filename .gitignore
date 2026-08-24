@@ -13,8 +13,15 @@ __pycache__/
 venv/
 .env
 
-# QSE outputs
-qs_explorer_result/
+# QSE outputs — ignore everything except cbom and findings
+qs_explorer_result/*
+!qs_explorer_result/*_cbom.json
+!qs_explorer_result/*_findings*.json
+qs_scan_result/metrics/
+qs_scan_result/py/
+qs_scan_result/scan-results/*
+!qs_scan_result/scan-results/*_cbom.json
+!qs_scan_result/scan-results/findings.json
 api_scan/
 crypto_scan/
 results/
