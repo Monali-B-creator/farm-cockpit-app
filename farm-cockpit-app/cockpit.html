@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christensen Farms · Farm Cockpit (Mock)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    background: #eef1f6; color: #161616; font-size: 15px;
+  }
+
+  /* Top bar */
+  .topbar {
+    background: #fff; border-bottom: 1px solid #dde1e6;
+    padding: 0 28px; height: 52px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand .logo {
+    width: 34px; height: 34px; background: #0f62fe; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 700; font-size: 13px;
+  }
+  .brand h1 { font-size: 17px; font-weight: 600; }
+  .brand span { font-size: 13px; color: #525252; margin-left: 8px; }
+  .topbar-right { display: flex; align-items: center; gap: 16px; font-size: 13px; color: #525252; }
+  .trust-badge {
+    background: #defbe6; color: #0e6027; font-size: 12px; font-weight: 600;
+    padding: 5px 12px; border-radius: 20px; display: flex; align-items: center; gap: 6px;
+  }
+  .trust-badge .dot { width: 8px; height: 8px; background: #24a148; border-radius: 50%; }
+
+  .layout {
+    width: 94%; max-width: 1400px; margin: 0 auto;
+    padding: 24px 0 40px;
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 20px;
+  }
+
+  /* KPI row */
+  .kpis {
+    grid-column: 1 / -1;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+  }
+  .kpi {
+    background: #fff; border: 1px solid #dde1e6; border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .kpi .label { font-size: 12px; color: #525252; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .kpi .value { font-size: 26px; font-weight: 700; }
+  .kpi .sub { font-size: 12px; color: #525252; margin-top: 4px; }
+  .kpi.warn .value { color: #b28600; }
+  .kpi.ok .value { color: #0e6027; }
+
+  /* Main panels */
+  .main { display: flex; flex-direction: column; gap: 16px; }
+  .panel {
+    background: #fff; border: 1px solid #dde1e6; border-radius: 12px; padding: 20px 22px;
+  }
+  .panel h2 {
+    font-size: 15px; font-weight: 700; margin-bottom: 14px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .panel h2 .tag { font-size: 11px; font-weight: 600; background: #edf5ff; color: #0f62fe; padding: 3px 10px; border-radius: 12px; }
+
+  /* Recommendations */
+  .rec {
+    border: 1px solid #e8e8e8; border-radius: 10px; padding: 14px 16px; margin-bottom: 10px;
+    cursor: pointer; transition: border-color 0.15s;
+  }
+  .rec:hover, .rec.active { border-color: #0f62fe; background: #f8fbff; }
+  .rec:last-child { margin-bottom: 0; }
+  .rec .title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .rec .desc { font-size: 13px; color: #525252; line-height: 1.45; }
+  .rec .meta { font-size: 11px; color: #878787; margin-top: 8px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .rec .meta span.trusted { color: #0e6027; font-weight: 600; }
+
+  /* Pipeline mini */
+  .pipe-mini {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    margin-top: 12px; padding: 12px; background: #f4f4f4; border-radius: 8px;
+  }
+  .pipe-mini .n {
+    font-size: 11px; font-weight: 600; padding: 6px 10px; border-radius: 6px;
+    background: #e8f0fe; color: #002d9c;
+  }
+  .pipe-mini .arr { color: #a2b3d1; font-size: 12px; }
+
+  /* Sidebar: Guardium trust panel */
+  .sidebar { display: flex; flex-direction: column; gap: 14px; }
+  .trust-panel {
+    background: #fff; border: 1px solid #dde1e6; border-radius: 12px; overflow: hidden;
+  }
+  .trust-panel .head {
+    background: #002d9c; color: #fff; padding: 14px 18px;
+    font-size: 13px; font-weight: 700;
+  }
+  .trust-panel .head small { display: block; font-weight: 400; font-size: 11px; opacity: 0.85; margin-top: 2px; }
+  .trust-panel .body { padding: 16px 18px; }
+
+  .lineage-step {
+    display: flex; gap: 12px; padding: 8px 0; position: relative;
+  }
+  .lineage-step:not(:last-child)::after {
+    content: ""; position: absolute; left: 11px; top: 28px; bottom: -4px;
+    width: 2px; background: #c6c6c6;
+  }
+  .lineage-step .icon {
+    width: 24px; height: 24px; border-radius: 50%; background: #edf5ff;
+    border: 2px solid #0f62fe; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; color: #0f62fe; z-index: 1;
+  }
+  .lineage-step .text { font-size: 12px; line-height: 1.4; }
+  .lineage-step .text b { display: block; font-size: 13px; }
+  .lineage-step .text span { color: #525252; font-size: 11px; }
+
+  .alert-box {
+    background: #fff8e1; border: 1px solid #f1c21b; border-radius: 10px;
+    padding: 12px 14px; margin-top: 14px; font-size: 12px;
+  }
+  .alert-box b { color: #8e6a00; display: block; margin-bottom: 4px; font-size: 13px; }
+
+  .btn-row { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+  .btn {
+    display: block; text-align: center; padding: 10px; border-radius: 8px;
+    font-size: 13px; font-weight: 600; cursor: pointer; border: none; width: 100%;
+  }
+  .btn-primary { background: #0f62fe; color: #fff; }
+  .btn-secondary { background: #fff; color: #0f62fe; border: 1px solid #0f62fe; }
+
+  .crypto-list { list-style: none; }
+  .crypto-list li {
+    font-size: 12px; padding: 6px 0; border-bottom: 1px solid #f0f0f0;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .crypto-list li:last-child { border-bottom: none; }
+  .pill { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px; }
+  .pill.bad { background: #fff1f1; color: #da1e28; }
+  .pill.ok { background: #defbe6; color: #0e6027; }
+
+  .weather-bar {
+    display: flex; gap: 16px; align-items: center; padding: 14px 16px;
+    background: linear-gradient(90deg, #edf5ff, #fff); border-radius: 10px; margin-bottom: 14px;
+    font-size: 13px;
+  }
+  .weather-bar b { font-size: 22px; }
+
+  .note {
+    grid-column: 1 / -1; text-align: center; font-size: 12px; color: #878787;
+    padding: 12px; background: #fff; border: 1px dashed #c6c6c6; border-radius: 10px;
+  }
+
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; width: 96%; }
+    .kpis { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="logo">CF</div>
+    <div>
+      <h1>Farm Cockpit <span>· Christensen Farms</span></h1>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="trust-badge"><span class="dot"></span> Data trusted · Guardium active</div>
+    <span>Tuesday, Aug 4 · Site: Jackson, MN</span>
+  </div>
+</div>
+
+<div class="layout">
+
+  <div class="kpis">
+    <div class="kpi ok">
+      <div class="label">Active herds</div>
+      <div class="value">142</div>
+      <div class="sub">Across 6 barns</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Feed efficiency</div>
+      <div class="value">2.84</div>
+      <div class="sub">FCR this week</div>
+    </div>
+    <div class="kpi warn">
+      <div class="label">Weather alert</div>
+      <div class="value">Heat</div>
+      <div class="sub">92°F forecast · adjust ventilation</div>
+    </div>
+    <div class="kpi ok">
+      <div class="label">Data pipeline</div>
+      <div class="value">Live</div>
+      <div class="sub">IoT · Weather · ERP · watsonx.data</div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="panel">
+      <div class="weather-bar">
+        <span>☀️</span>
+        <div><b>92°F</b> heat index today</div>
+        <div style="color:#525252;">Weather API · updated 12 min ago · <span style="color:#0e6027;font-weight:600;">verified</span></div>
+      </div>
+
+      <h2>AI Recommendations <span class="tag">Powered by Farm Cockpit</span></h2>
+
+      <div class="rec active" onclick="selectRec(1)">
+        <div class="title">Increase feed allocation · Barn 3 · Herd 28</div>
+        <div class="desc">Heat stress predicted. Raise feed by 8% for the next 48 hours to maintain growth rate.</div>
+        <div class="meta">
+          <span class="trusted">✓ Data lineage verified</span>
+          <span>Rec #4821</span>
+          <span>Generated 10:14 AM</span>
+        </div>
+      </div>
+
+      <div class="rec" onclick="selectRec(2)">
+        <div class="title">Move 120 head · Barn 5 → Barn 2</div>
+        <div class="desc">Barn 5 nearing capacity. Barn 2 has space and matching temperature profile.</div>
+        <div class="meta">
+          <span class="trusted">✓ Data lineage verified</span>
+          <span>Rec #4819</span>
+          <span>Generated 9:52 AM</span>
+        </div>
+      </div>
+
+      <div class="rec" onclick="selectRec(3)">
+        <div class="title">Ventilation boost · Barns 1, 3, 4</div>
+        <div class="desc">IoT sensors show rising humidity. Pre-empt before heat stress hits.</div>
+        <div class="meta">
+          <span>Rec #4817</span>
+          <span>Generated 8:30 AM</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Data sources feeding this view</h2>
+      <div class="pipe-mini">
+        <div class="n">IoT Sensors</div><div class="arr">→</div>
+        <div class="n">Weather API</div><div class="arr">→</div>
+        <div class="n">Oracle ERP</div><div class="arr">→</div>
+        <div class="n">watsonx.data</div><div class="arr">→</div>
+        <div class="n" style="background:#defbe6;color:#0e6027;">Farm Cockpit AI</div>
+      </div>
+      <p style="font-size:12px;color:#525252;margin-top:10px;">Guardium watches every hop. Click a recommendation to see its lineage trail on the right.</p>
+    </div>
+  </div>
+
+  <div class="sidebar">
+
+    <div class="trust-panel">
+      <div class="head">
+        Data Trust · Guardium Data Protection
+        <small>Lineage for Recommendation #4821</small>
+      </div>
+      <div class="body">
+        <div class="lineage-step">
+          <div class="icon">1</div>
+          <div class="text">
+            <b>Oracle ERP · feed_schedule table</b>
+            <span>14:32 UTC · batch import · no changes</span>
+          </div>
+        </div>
+        <div class="lineage-step">
+          <div class="icon">2</div>
+          <div class="text">
+            <b>Weather API · heat index forecast</b>
+            <span>14:28 UTC · 92°F · source verified</span>
+          </div>
+        </div>
+        <div class="lineage-step">
+          <div class="icon">3</div>
+          <div class="text">
+            <b>IoT Sensors · Barn 3 temp/humidity</b>
+            <span>14:25 UTC · 88°F · 71% humidity</span>
+          </div>
+        </div>
+        <div class="lineage-step">
+          <div class="icon">4</div>
+          <div class="text">
+            <b>watsonx.data · unified dataset</b>
+            <span>14:33 UTC · merged · 3 sources</span>
+          </div>
+        </div>
+        <div class="lineage-step">
+          <div class="icon">5</div>
+          <div class="text">
+            <b>Farm Cockpit AI · Rec #4821</b>
+            <span>14:34 UTC · +8% feed · Barn 3</span>
+          </div>
+        </div>
+
+        <div class="alert-box">
+          <b>⚠ No anomalies on this recommendation</b>
+          All source data passed integrity checks before the AI ran.
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="alert('Mock: full audit report PDF opens here.\n\nChain of custody, all access events, all changes, timestamped.')">Download audit report (1 click)</button>
+          <button class="btn btn-secondary" onclick="alert('Mock: full lineage export for compliance team.')">Export lineage trail</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="trust-panel">
+      <div class="head">
+        Crypto Readiness · Guardium Quantum Safe
+        <small>Pipeline encryption scan</small>
+      </div>
+      <div class="body">
+        <ul class="crypto-list">
+          <li>IoT API <span class="pill bad">RSA-2048 · upgrade</span></li>
+          <li>Weather feed <span class="pill bad">TLS 1.2 · upgrade</span></li>
+          <li>Oracle ERP sync <span class="pill bad">ECDH · upgrade</span></li>
+          <li>Internal storage <span class="pill ok">AES-256 · safe</span></li>
+        </ul>
+        <div class="btn-row">
+          <button class="btn btn-secondary" onclick="window.open('https://9.30.252.230:31443/ibm/gcm/dashboard','_blank')">View Quantum Safe Section</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="note">
+    Mock UI for internal discussion only · Not Christensen Farms production · Shows how GDP audit/lineage and GCM crypto checks could appear inside Farm Cockpit
+  </div>
+
+</div>
+
+<script>
+function selectRec(n) {
+  document.querySelectorAll('.rec').forEach(r => r.classList.remove('active'));
+  document.querySelectorAll('.rec')[n-1].classList.add('active');
+}
+</script>
+</body>
+</html>
